@@ -10,7 +10,7 @@ const DATA: Record<string, { district: string; blast: number; blight: number; br
     { district: 'Barishal', blast: 12, blight: 58, brown: 19 },
     { district: 'Rajshahi', blast: 27, blight: 16, brown: 33 },
   ],
-  'Boro 2027 (forecast view)': [
+  'Boro 2027 (sample)': [
     { district: 'Mymensingh', blast: 60, blight: 20, brown: 22 },
     { district: 'Rangpur', blast: 35, blight: 14, brown: 28 },
     { district: 'Sylhet', blast: 48, blight: 12, brown: 10 },
@@ -32,11 +32,10 @@ export default function Trends() {
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8">
-      <p className="text-sm font-medium text-paddy-700 uppercase tracking-wide">{tx('রোগের প্রবণতা ড্যাশবোর্ড · ডেটা পণ্য', 'Disease trend dashboard · data product')}</p>
+      <p className="text-sm font-medium text-paddy-700 uppercase tracking-wide">{tx('রোগের প্রবণতা ড্যাশবোর্ড · প্রতিষ্ঠানের জন্য ডেটা সেবা', 'Disease trend dashboard · data product')}</p>
       <h1 className="text-3xl font-bold mt-1 text-paddy-900">{tx('এই সপ্তাহে কোথায় রোগ বাড়ছে?', 'Where is disease rising this week?')}</h1>
       <p className="mt-2 text-stone-600 max-w-3xl">
-        Anonymised, district-level counts of screened cases for DAE, BRRI, NGOs and crop insurers. A district is shown
-        only when it has at least 10 cases, so no single farmer can be identified.
+        {tx('DAE, BRRI, NGO ও শস্য বীমার জন্য জেলাভিত্তিক, নামহীন কেসের হিসাব। কোনো জেলায় অন্তত ১০টি কেস হলেই দেখানো হয়, তাই কোনো কৃষককে আলাদা করে চেনা যায় না।', 'Anonymised, district-level counts of screened cases for DAE, BRRI, NGOs and crop insurers. A district is shown only when it has at least 10 cases, so no single farmer can be identified.')}
       </p>
       <p className="mt-3 inline-block text-xs rounded-full bg-straw/60 px-3 py-1 text-paddy-900">{tx('প্রোটোটাইপের নমুনা ডেটা', 'Simulated data for the prototype')}</p>
 

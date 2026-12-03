@@ -19,9 +19,9 @@ const ROUTES: Record<string, { label: Txt; icon: ReactNode; el: () => ReactNode;
   history: { label: tx('ইতিহাস', 'History'), icon: <HistoryIcon size={18} />, el: () => <History />, nav: 'farmer' },
   weather: { label: tx('আবহাওয়া ঝুঁকি', 'Weather risk'), icon: <CloudSun size={18} />, el: () => <Weather />, nav: 'farmer' },
   officer: { label: tx('কর্মকর্তা', 'Officer'), icon: <ShieldCheck size={18} />, el: () => <Officer />, nav: 'partner' },
-  trends: { label: tx('রোগের ম্যাপ', 'Trends'), icon: <BarChart3 size={18} />, el: () => <Trends />, nav: 'partner' },
+  trends: { label: tx('রোগের প্রবণতা', 'Trends'), icon: <BarChart3 size={18} />, el: () => <Trends />, nav: 'partner' },
   business: { label: tx('বিজনেস মডেল', 'Business'), icon: <Briefcase size={18} />, el: () => <Business />, nav: 'partner' },
-  about: { label: tx('কিভাবে কাজ করে', 'How it works'), icon: <Info size={18} />, el: () => <About />, nav: 'partner' },
+  about: { label: tx('কীভাবে কাজ করে', 'How it works'), icon: <Info size={18} />, el: () => <About />, nav: 'partner' },
 }
 
 function readRoute() {
@@ -52,7 +52,7 @@ function Shell() {
   return (
     <div className={`min-h-screen flex flex-col overflow-x-hidden ${lang === 'bn' ? 'bn' : ''}`}>
       <div className="bg-paddy-900 text-paddy-100 text-[12px] sm:text-xs text-center px-3 py-1.5">
-        {x('Round 1 স্ট্যাটিক প্রোটোটাইপ · সব ফলাফল নমুনা ডেটা, আসল AI মডেল নয় (মডেল তৈরি হবে ১১-২০ ডিসেম্বর)', 'Round 1 static prototype · all results are sample data, not a live AI model (model is built 11-20 Dec)')}
+        {x('রাউন্ড ১ প্রোটোটাইপ · সব ফলাফল নমুনা, এখনো আসল AI মডেল যুক্ত হয়নি (মডেল তৈরি হবে ১১-২০ ডিসেম্বর)', 'Round 1 static prototype · all results are sample data, not a live AI model (model is built 11-20 Dec)')}
       </div>
       <header className="sticky top-0 z-30 bg-cream/90 backdrop-blur border-b border-stone-200">
         <div className="max-w-6xl mx-auto px-4 h-16 flex items-center gap-3">
@@ -92,7 +92,7 @@ function Shell() {
 
       {/* Mobile bottom bar */}
       <nav className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-stone-200 grid grid-cols-5 text-[11px]">
-        {['home', 'history', 'scan', 'weather', 'officer'].map((k) => k === 'scan' ? (
+        {['home', 'history', 'scan', 'weather', 'about'].map((k) => k === 'scan' ? (
           <a key={k} href="#/scan" className="-mt-6 mx-auto grid place-items-center size-16 rounded-full bg-paddy-700 text-white shadow-lg shadow-paddy-700/40 ring-4 ring-white" aria-label={t(ROUTES.scan.label)}><ScanLine size={28} /></a>
         ) : (
           <a key={k} href={`#/${k}`} className={`flex flex-col items-center gap-0.5 py-2 ${active === k ? 'text-paddy-700 font-semibold' : 'text-stone-500'}`}>{ROUTES[k].icon}{t(ROUTES[k].label).split(' ')[0]}</a>

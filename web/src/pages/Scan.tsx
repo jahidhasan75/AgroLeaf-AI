@@ -70,7 +70,7 @@ export default function Scan() {
         <>
           <div className="flex items-center gap-2 rounded-2xl bg-white border border-stone-200 p-1.5 w-full sm:w-fit">
             <span className="flex-1 sm:flex-none flex items-center justify-center gap-2 rounded-xl bg-paddy-900 text-white px-4 py-2 text-sm font-semibold"><Leaf size={16} />{tx('একটি পাতা স্ক্যান', 'Single leaf')}</span>
-            <span className="flex-1 sm:flex-none flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm text-stone-400" title="Pro"><Rows3 size={16} />{tx('মাঠের সারি (Pro, শীঘ্রই)', 'Field row (Pro, soon)')}<Lock size={14} /></span>
+            <span className="flex-1 sm:flex-none flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm text-stone-400" title="Pro"><Rows3 size={16} />{tx('পুরো জমির স্ক্যান (Pro, শীঘ্রই আসছে)', 'Field row (Pro, soon)')}<Lock size={14} /></span>
           </div>
 
           <h1 className="mt-6 text-3xl font-bold text-paddy-900">{tx('ধানপাতার ছবি দিন', 'Add a rice leaf photo')}</h1>

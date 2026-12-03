@@ -45,7 +45,7 @@ export const DISEASES: Record<ClassId, Disease> = {
     source: 'IRRI Rice Knowledge Bank',
   },
   leaf_smut: {
-    id: 'leaf_smut', name: d('পাতার স্মাট', 'Leaf smut'), sci: 'Entyloma oryzae (fungus)', severity: 'moderate',
+    id: 'leaf_smut', name: d('পাতার স্মাট (কালো দাগ)', 'Leaf smut'), sci: 'Entyloma oryzae (fungus)', severity: 'moderate',
     summary: d('সাধারণত হালকা রোগ, তবে বেশি হলে পাতা আগেভাগে শুকায়।', 'Usually mild, but heavy cases make leaves dry early.'),
     symptoms: [d('পাতায় ছোট, কালো, সামান্য উঁচু লম্বাটে দাগ', 'Tiny black, slightly raised, oblong spots on the leaf'), d('পাতার আগা ধূসর হয়ে ফেটে যেতে পারে', 'Leaf tips may turn grey and split')],
     causes: [d('বেশি নাইট্রোজেন সার', 'High nitrogen fertiliser'), d('আগের ফসলের আক্রান্ত খড়', 'Infected straw from the last crop')],

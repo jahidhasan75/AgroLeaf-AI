@@ -8,8 +8,14 @@ const DIVS = [
   { bn: 'রাজশাহী', en: 'Rajshahi', base: 68 }, { bn: 'বরিশাল', en: 'Barishal', base: 86 }, { bn: 'খুলনা', en: 'Khulna', base: 78 },
   { bn: 'ঢাকা', en: 'Dhaka', base: 76 }, { bn: 'চট্টগ্রাম', en: 'Chattogram', base: 84 },
 ]
-const DAYS_BN = ['আজ', 'কাল', 'শুক্র', 'শনি', 'রবি', 'সোম', 'মঙ্গল']
-const DAYS_EN = ['Today', 'Tmrw', 'Fri', 'Sat', 'Sun', 'Mon', 'Tue']
+const WD_BN = ['রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহস্পতি', 'শুক্র', 'শনি']
+const WD_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+const dayLabel = (i: number, bn: boolean) => {
+  if (i === 0) return bn ? 'আজ' : 'Today'
+  if (i === 1) return bn ? 'কাল' : 'Tmrw'
+  const w = (new Date().getDay() + i) % 7
+  return bn ? WD_BN[w] : WD_EN[w]
+}
 
 export default function Weather() {
   const { tx, t, num, lang } = useLang()
@@ -43,7 +49,7 @@ export default function Weather() {
       <div className={`rounded-3xl p-5 flex gap-4 items-center ${high >= 3 ? 'bg-red-50 border border-red-200' : 'bg-green-50 border border-green-200'}`}>
         <CloudRain size={36} className={high >= 3 ? 'text-red-700' : 'text-green-700'} />
         <div>
-          <p className="font-bold text-lg">{high >= 3 ? tx(`${div.bn}: এই সপ্তাহে ব্লাস্টের ঝুঁকি বেশি`, `${div.en}: high blast risk this week`) : tx(`${div.bn}: ঝুঁকি নিয়ন্ত্রণে`, `${div.en}: risk under control`)}</p>
+          <p className="font-bold text-lg">{high >= 3 ? tx(`${div.bn}: এই সপ্তাহে ব্লাস্টের ঝুঁকি বেশি`, `${div.en}: high blast risk this week`) : tx(`${div.bn}: এই সপ্তাহে ঝুঁকি কম`, `${div.en}: risk under control`)}</p>
           <p className="text-sm text-stone-700">{high >= 3 ? tx('ইউরিয়া কিস্তিতে দিন, জমিতে পানি রাখুন, প্রতিদিন পাতা দেখুন।', 'Split urea, keep water in the field, check leaves daily.') : tx('সপ্তাহে একবার জমি ঘুরে দেখুন।', 'Walk the field once this week.')}</p>
         </div>
       </div>
@@ -51,7 +57,7 @@ export default function Weather() {
       <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
         {days.map((x, i) => (
           <div key={i} className="rounded-2xl bg-white border border-stone-200 p-3 text-center">
-            <p className="text-sm font-semibold">{lang === 'bn' ? DAYS_BN[i] : DAYS_EN[i]}</p>
+            <p className="text-sm font-semibold">{dayLabel(i, lang === 'bn')}</p>
             <div className="my-2 grid place-items-center text-paddy-700">{x.rain >= 70 ? <CloudRain /> : x.rain >= 30 ? <CloudSun /> : <Sun />}</div>
             <p className="text-xs flex items-center justify-center gap-1"><Thermometer size={12} />{num(x.temp)}°</p>
             <p className="text-xs flex items-center justify-center gap-1"><Droplets size={12} />{num(x.hum)}%</p>

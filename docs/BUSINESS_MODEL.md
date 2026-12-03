@@ -33,7 +33,18 @@ All prices and numbers are **hypotheses** to be tested in the pilot. No revenue 
 | Hosting, API and database per 1,000 active farmers | about BDT 600 / month |
 | Active farmers covered by one upazila licence | about 2,000 |
 | Licence revenue per farmer reached | about BDT 30 / year |
-| Break-even | about 25 upazila licences plus 5 data partners (about BDT 3 million / year) |
+| Year-2 cost base | about BDT 30 lakh / year (4-person team, hosting, SMS, field visits) |
+| Break-even | about 25 upazila licences (BDT 15 lakh) plus 5 data partners (BDT 15 lakh) = BDT 30 lakh / year |
+
+## Market size (estimates)
+
+| | Size | Basis |
+|---|---|---|
+| TAM | about BDT 3 crore / year | All 495 upazilas × BDT 60,000 licence |
+| SAM | about BDT 90 lakh / year | ~150 rice-heavy upazilas with DAE / NGO projects |
+| SOM (year 2) | about BDT 30 lakh / year | 25 upazilas + 5 data partners |
+
+TAM and SAM count licence revenue only; Pro and data subscriptions come on top. All figures will be replaced with pilot data.
 
 ## Go-to-market
 

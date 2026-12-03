@@ -19,7 +19,7 @@ const SEV: Record<string, { label: Txt; cls: string }> = {
   moderate: { label: { bn: 'মাঝারি', en: 'Moderate' }, cls: 'bg-amber-100 text-amber-800' },
   high: { label: { bn: 'দ্রুত ব্যবস্থা নিন', en: 'Act fast' }, cls: 'bg-red-100 text-red-800' },
 }
-const AREA: Record<string, Txt> = { small: { bn: 'অল্প অংশে', en: 'Small area' }, medium: { bn: 'মাঝারি অংশে', en: 'Medium area' }, large: { bn: 'বড় অংশে', en: 'Large area' } }
+const AREA: Record<string, Txt> = { small: { bn: 'পাতার অল্প অংশে', en: 'Small area' }, medium: { bn: 'পাতার মাঝারি অংশে', en: 'Medium area' }, large: { bn: 'পাতার বড় অংশে', en: 'Large area' } }
 
 // Symptom questions that separate look-alike pairs (top-2 state).
 const QUESTIONS: { q: Txt; yes: ClassId }[] = [
@@ -125,7 +125,7 @@ export default function Result() {
             {o.tier === 'unsure' && (
               <>
                 <h1 className="mt-2 text-2xl font-bold">{tx('ভুল বলার চেয়ে না বলা ভালো', 'Better to say so than to guess')}</h1>
-                <p className="mt-1 text-stone-700">{tx('এই ছবিতে মডেল একাধিক অবস্থার মধ্যে দ্বিধায় আছে। একজন বিশেষজ্ঞ দেখলে সঠিক উত্তর পাবেন।', 'The model is split between several conditions for this photo. An expert should look at it.')}</p>
+                <p className="mt-1 text-stone-700">{tx('এই ছবি দেখে মডেল কোন রোগ, তা নিশ্চিত হতে পারছে না। একজন বিশেষজ্ঞ দেখলে সঠিক উত্তর পাবেন।', 'The model is split between several conditions for this photo. An expert should look at it.')}</p>
               </>
             )}
             {o.tier === 'notRice' && (
@@ -149,7 +149,7 @@ export default function Result() {
                     <div className="h-2.5 rounded-full bg-white/80"><div className={`h-2.5 rounded-full ${i === 0 ? 'bg-paddy-700' : 'bg-paddy-200'}`} style={{ width: `${p.p}%` }} /></div>
                   </div>
                 ))}
-                <p className="text-xs text-stone-500 pt-1">{tx('পরিকল্পিত: ক্যালিব্রেটেড নিশ্চয়তা, অর্থাৎ ৯০% বললে ১০০টার মধ্যে ~৯০টা ঠিক হওয়ার কথা।', 'Planned: calibrated confidence, so "90%" should be right about 90 times in 100.')}</p>
+                <p className="text-xs text-stone-500 pt-1">{tx('পরিকল্পিত: অ্যাপ ৯০% বললে, ১০০ বারে প্রায় ৯০ বার ঠিক হবে।', 'Planned: calibrated confidence, so "90%" should be right about 90 times in 100.')}</p>
               </div>
             )}
 
@@ -185,7 +185,7 @@ export default function Result() {
               <p className="font-semibold text-paddy-900">{tx('বিশেষজ্ঞের সাহায্য নিন', 'Get an expert to look')}</p>
               <div className="mt-3 rounded-2xl bg-stone-50 border border-dashed border-stone-300 p-4 text-sm">
                 <p className="text-xs text-stone-500 mb-1">{tx('১৬১২৩-এ কল করলে এটা বলুন', 'Say this when you call 16123')}</p>
-                <p className="bn">"ধান, পাতায় সমস্যা। অ্যাপ বলছে {o.probs.slice(0, 2).map((p) => DISEASES[p.id].name.bn).join(' অথবা ')} হতে পারে, নিশ্চিত নয়। কেস নম্বর {current.id}।"</p>
+                <p className="bn">"আমার ধানের পাতায় সমস্যা। অ্যাপ বলছে {o.probs.slice(0, 2).map((p) => DISEASES[p.id].name.bn).join(' বা ')} হতে পারে, তবে অ্যাপ নিশ্চিত নয়। কেস নম্বর {current.id}।"</p>
               </div>
               <div className="mt-3 grid sm:grid-cols-2 gap-2">
                 <a href="tel:16123" className="rounded-2xl bg-paddy-700 text-white py-3 flex items-center justify-center gap-2 font-semibold"><Phone size={18} />{tx('১৬১২৩-এ কল করুন', 'Call 16123')}</a>
@@ -271,7 +271,8 @@ function ConsentModal({ onClose, onSend }: { onClose: () => void; onSend: (note:
         <div className="flex justify-between items-start"><p className="text-lg font-bold text-paddy-900">{tx('কর্মকর্তাকে পাঠানোর আগে', 'Before sending to an officer')}</p><button onClick={onClose} aria-label="Close"><X /></button></div>
         <ul className="mt-3 space-y-1.5 text-sm text-stone-700">
           <li>• {tx('শুধু ছবি, অ্যাপের ফলাফল আর আপনার নোট যাবে', 'Only the photo, the app result and your note are sent')}</li>
-          <li>• {tx('নাম, ফোন নম্বর বা GPS যাবে না; শুধু উপজেলা', 'No name, phone number or GPS; upazila only')}</li>
+          <li>• {tx('নাম বা GPS যাবে না; শুধু উপজেলা', 'No name or GPS; upazila only')}</li>
+          <li>• {tx('ফোন নম্বর শুধু SMS-এ উত্তর চাইলে (ঐচ্ছিক)', 'Phone number only if you want an SMS reply (optional)')}</li>
           <li>• {tx('৩০ দিন পর ছবি মুছে ফেলা হবে', 'The photo is deleted after 30 days')}</li>
         </ul>
         <label className="block mt-4 text-sm font-medium">{tx('উপজেলা', 'Upazila')}
@@ -282,7 +283,7 @@ function ConsentModal({ onClose, onSend }: { onClose: () => void; onSend: (note:
         <label className="block mt-3 text-sm font-medium">{tx('কী দেখছেন? (ঐচ্ছিক)', 'What do you see? (optional)')}
           <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={2} className="bn mt-1 w-full rounded-xl border border-stone-300 p-2.5" placeholder={tx('যেমন: বৃষ্টির পর থেকে পাতা হলুদ', 'e.g. leaves yellow since the rain')} />
         </label>
-        <label className="mt-3 flex gap-2 items-start text-sm"><input type="checkbox" checked={ok} onChange={(e) => setOk(e.target.checked)} className="mt-1 size-4 accent-paddy-700" />{tx('আমি রাজি, এই কেসটা কৃষি কর্মকর্তা দেখতে পারবেন।', 'I agree that an agriculture officer can see this case.')}</label>
+        <label className="mt-3 flex gap-2 items-start text-sm"><input type="checkbox" checked={ok} onChange={(e) => setOk(e.target.checked)} className="mt-1 size-4 accent-paddy-700" />{tx('আমি রাজি যে কৃষি কর্মকর্তা এই কেসটি দেখবেন।', 'I agree that an agriculture officer can see this case.')}</label>
         <button disabled={!ok} onClick={() => onSend(note || 'পাতায় দাগ, নিশ্চিত নই', place)} className="mt-4 w-full rounded-2xl bg-paddy-700 disabled:bg-stone-300 text-white py-3 font-semibold">{tx('পাঠান', 'Send')}</button>
       </div>
     </div>

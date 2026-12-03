@@ -20,7 +20,7 @@ export default function About() {
     ['11 Dec', tx('রিপো কাঠামো, ডেটা স্প্লিট (train / val / external test)', 'Repo structure, frozen data splits (train / val / external test)')],
     ['12-13', tx('Kaggle GPU-তে মডেল ও ধান/অ-ধান গেট ট্রেনিং', 'Train the model and rice / not-rice gate on Kaggle GPU')],
     ['14', tx('ক্যালিব্রেশন, কনফর্মাল থ্রেশহোল্ড, ONNX, ব্রাউজারে চালানো', 'Calibration, conformal thresholds, ONNX export, in-browser inference')],
-    ['15', tx('ইনপুট যাচাই ও ৩-ধাপের সিদ্ধান্ত অ্যাপে যুক্ত', 'Input checks and 3-state decision wired into the app')],
+    ['15', tx('ইনপুট যাচাই ও ৩ ধরনের উত্তর অ্যাপে যুক্ত', 'Input checks and 3-state decision wired into the app')],
     ['16', tx('FastAPI + PostgreSQL: কেস, সম্মতি, কর্মকর্তার উত্তর', 'FastAPI + PostgreSQL: cases, consent, officer replies')],
     ['17', tx('আসল ডেটা থেকে রোগের ম্যাপ, k ≥ ১০', 'Trend map from real counts, k ≥ 10')],
     ['18', tx('বাংলা ভয়েস, অফলাইন, কম দামি ফোনে পরীক্ষা', 'Bangla voice, offline mode, low-end phone benchmark')],
@@ -43,8 +43,8 @@ export default function About() {
       </section>
 
       <section>
-        <p className="text-sm font-semibold text-paddy-700 uppercase tracking-wide">{tx('কিভাবে কাজ করবে · ১১-২০ ডিসেম্বরে তৈরি হবে', 'How it will work · built 11-20 Dec')}</p>
-        <h2 className="text-3xl font-bold mt-1 text-paddy-900">{tx('শুধু একটা AI wrapper নয়: নিজস্ব মডেল, যাচাই ও বিশ্বাসের যুক্তি', 'Not a wrapper: our own model, checks and trust logic')}</h2>
+        <p className="text-sm font-semibold text-paddy-700 uppercase tracking-wide">{tx('কীভাবে কাজ করবে · ১১-২০ ডিসেম্বরে তৈরি হবে', 'How it will work · built 11-20 Dec')}</p>
+        <h2 className="text-3xl font-bold mt-1 text-paddy-900">{tx('শুধু একটা AI wrapper নয়: নিজস্ব মডেল, ছবি যাচাই আর নির্ভরযোগ্যতার নিয়ম', 'Not a wrapper: our own model, checks and trust logic')}</h2>
         <div className="mt-6 flex flex-col md:flex-row gap-3">
           {PIPE.map(([h, p], i) => (
             <div key={i} className={`flex-1 rounded-2xl border p-4 text-center ${i === 2 ? 'bg-paddy-900 text-white border-paddy-900' : 'bg-white border-stone-200'}`}>

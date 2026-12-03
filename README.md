@@ -61,6 +61,8 @@ The app **never names pesticides or doses**. It gives next actions and sends far
 | Krishi Call Centre 16123 | Cannot see the leaf; we send a case summary |
 | Local input dealer | Conflict of interest; we route to neutral officers |
 
+**Market size (estimates):** TAM about BDT 3 crore / year (495 upazilas × BDT 60,000 licence) · SAM about BDT 90 lakh (~150 rice-heavy upazilas with DAE / NGO projects) · SOM year 2 about BDT 30 lakh (25 upazilas + 5 data partners).
+
 Sources and exact figures: [`docs/SOURCES.md`](docs/SOURCES.md).
 
 ## 4. Business model
@@ -74,14 +76,14 @@ The app is **free for farmers and paid for by institutions**. Full Lean Canvas: 
 | Trend data partner (insurers, research) | BDT 25,000 / month |
 | Grants and CSR | Fund the first 90-day pilot (about BDT 80,000 estimated) |
 
-Inference runs on the phone, so the **server cost per scan is close to zero**. Costs grow with officers and partners, not with scans.
+Inference runs on the phone, so the **server cost per scan is close to zero**. Costs grow with officers and partners, not with scans. Year-2 cost base is about BDT 30 lakh, so break-even is about 25 upazila licences plus 5 data partners.
 
 ## 5. UN SDG alignment
 
 | SDG target | How AgroLeaf AI contributes | What we will measure |
 |---|---|---|
-| **2.3** Double the productivity and incomes of small-scale food producers (indicators 2.3.1, 2.3.2) | Earlier, correct diagnosis protects smallholder yield | Farmers reached; days from first symptom to diagnosis; expert-confirmed early detections |
-| **2.4** Sustainable, resilient food production (indicator 2.4.1) | No blanket pesticide advice; uncertain cases go to experts | Share of uncertain cases routed to experts; self-reported avoided sprays; district alerts sent |
+| **2.3** Double the productivity and incomes of small-scale food producers (indicators 2.3.1, 2.3.2) | Earlier, correct diagnosis protects smallholder yield | Pilot (1,000 farmers): symptom-to-advice time cut from about a week to ≤ 2 days; ≥ 85% expert agreement on confident answers |
+| **2.4** Sustainable, resilient food production (indicator 2.4.1, pesticide-management sub-indicator) | No blanket pesticide advice; uncertain cases go to experts | ≥ 90% of "not sure" cases answered by an expert within 48 h; ≥ 20% of farmers report an avoided spray |
 
 ## 6. Architecture (planned for the 11-20 Dec build)
 

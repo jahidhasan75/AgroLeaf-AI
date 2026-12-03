@@ -26,7 +26,7 @@ export default function Home() {
               <span className="text-paddy-500">{tx('নিশ্চিত না হলে সেটাও বলি।', 'And we tell you when we are not sure.')}</span>
             </h1>
             <p className="mt-4 text-lg text-stone-600 max-w-xl">
-              {tx('ছবি ঠিক আছে কিনা আর এটা ধানের পাতা কিনা আগে যাচাই করি। তারপর ৬টি অবস্থার মধ্যে সৎ উত্তর দিই। সন্দেহ থাকলে কৃষি কর্মকর্তা বা ১৬১২৩-এ পাঠাই।',
+              {tx('ছবি ঠিক আছে কিনা আর এটা ধানের পাতা কিনা আগে যাচাই করি। তারপর ৬টি অবস্থার মধ্যে স্পষ্ট উত্তর দিই। সন্দেহ থাকলে কৃষি কর্মকর্তা বা ১৬১২৩-এ পাঠাই।',
                 'We first check the photo and that it really is a rice leaf. Then we give an honest answer across 6 conditions, and send doubtful cases to an officer or 16123.')}
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
@@ -38,7 +38,7 @@ export default function Home() {
               </a>
             </div>
             <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-stone-600">
-              <span className="flex items-center gap-1.5"><WifiOff size={16} className="text-paddy-500" />{tx('ইন্টারনেট ছাড়াও চলবে', 'Works offline')}</span>
+              <span className="flex items-center gap-1.5"><WifiOff size={16} className="text-paddy-500" />{tx('অফলাইনেও চলবে (পরিকল্পিত)', 'Offline (planned)')}</span>
               <span className="flex items-center gap-1.5"><Volume2 size={16} className="text-paddy-500" />{tx('বাংলায় শুনুন', 'Bangla voice')}</span>
               <span className="flex items-center gap-1.5"><ShieldCheck size={16} className="text-paddy-500" />{tx('কীটনাশকের নাম নেই', 'No pesticide pushing')}</span>
             </div>
@@ -95,8 +95,8 @@ export default function Home() {
 
         {/* Three honest answers */}
         <section>
-          <h2 className="text-xl font-bold text-paddy-900">{tx('তিন ধরনের সৎ উত্তর', 'Three honest answers')}</h2>
-          <p className="text-stone-600 mt-1">{tx('অন্য অ্যাপ সবসময় একটা উত্তর দেয়। আমরা জানি কখন জানি না।', 'Other apps always answer. We know when we do not know.')}</p>
+          <h2 className="text-xl font-bold text-paddy-900">{tx('তিন ধরনের উত্তর, আন্দাজ নয়', 'Three honest answers')}</h2>
+          <p className="text-stone-600 mt-1">{tx('অন্য অ্যাপ সবসময় একটা উত্তর দেয়। না জানলে আমরা সেটা স্বীকার করি।', 'Other apps always answer. We know when we do not know.')}</p>
           <div className="mt-5 grid md:grid-cols-3 gap-4">
             {[
               { c: 'bg-green-50 border-green-200', i: <CheckCircle2 className="text-green-700" />, h: tx('নিশ্চিত', 'Confident'), p: tx('রোগের নাম, তীব্রতা, ৭ দিনের করণীয় আর বাংলা ভয়েস।', 'Condition, severity, a 7-day action plan and Bangla voice.'), s: 'blast' },
@@ -136,7 +136,7 @@ export default function Home() {
 
         {/* Judges' tour */}
         <section className="rounded-3xl bg-paddy-900 text-white p-6 sm:p-8">
-          <p className="text-straw text-sm font-semibold">{tx('জাজদের জন্য ৬০ সেকেন্ডের ট্যুর', "Judges' 60-second tour")}</p>
+          <p className="text-straw text-sm font-semibold">{tx('বিচারকদের জন্য ৬০ সেকেন্ডের পরিচিতি', "Judges' 60-second tour")}</p>
           <div className="mt-4 grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
             {[
               ['#/scan?samples', tx('১. ৮টা নমুনা ছবির যেকোনোটা স্ক্যান করুন, বা নিজের ছবি দিন', '1. Scan any of 8 sample photos, or upload your own')],

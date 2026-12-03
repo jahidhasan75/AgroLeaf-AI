@@ -22,8 +22,8 @@ export default function Officer() {
   return (
     <div className="max-w-6xl mx-auto px-4 py-6">
       <p className="text-sm font-semibold text-paddy-700 uppercase tracking-wide">{tx('কর্মকর্তা কনসোল · DAE / NGO-র জন্য', 'Officer console · for DAE / NGOs')}</p>
-      <h1 className="text-3xl font-bold text-paddy-900 mt-1">{tx('সন্দেহজনক কেস, উত্তরের জন্য প্রস্তুত', 'Doubtful cases, ready to answer')}</h1>
-      <p className="mt-2 text-stone-600 max-w-3xl">{tx('অ্যাপ নিশ্চিত না হলে কৃষক সম্মতি দিয়ে কেস পাঠান। কর্মকর্তা ছবি, অ্যাপের ধারণা আর কৃষকের নোট দেখে বাংলায় উত্তর দেন। প্রতিটা উত্তর যাচাই করা ট্রেনিং ডেটা হয়, তাই মডেল দুর্বল জায়গায় শেখে।', 'When the app is not sure, the farmer sends the case with consent. The officer sees the photo, what the app thought and the note, and replies in Bangla. Each answer becomes reviewed training data.')}</p>
+      <h1 className="text-3xl font-bold text-paddy-900 mt-1">{tx('অনিশ্চিত কেস, আপনার উত্তরের অপেক্ষায়', 'Doubtful cases, ready to answer')}</h1>
+      <p className="mt-2 text-stone-600 max-w-3xl">{tx('অ্যাপ নিশ্চিত না হলে কৃষক সম্মতি দিয়ে কেস পাঠান। কর্মকর্তা ছবি, অ্যাপের ধারণা আর কৃষকের নোট দেখে বাংলায় উত্তর দেন। প্রতিটা উত্তর যাচাই করা ট্রেনিং ডেটা হয়, তাই মডেল যেখানে দুর্বল, সেখানেই আরও শেখে।', 'When the app is not sure, the farmer sends the case with consent. The officer sees the photo, what the app thought and the note, and replies in Bangla. Each answer becomes reviewed training data.')}</p>
 
       <div className="mt-5 grid grid-cols-3 gap-3 max-w-xl text-center">
         {[[open, tx('অপেক্ষমাণ', 'Open')], [cases.length - open, tx('উত্তর দেওয়া', 'Answered')], [cases.length, tx('মোট কেস', 'Total')]].map(([n, l]) => (
@@ -63,7 +63,7 @@ export default function Officer() {
               <div className="mt-6 rounded-2xl bg-green-50 border border-green-200 p-4 text-sm">
                 <p className="font-semibold">{tx('উত্তর দেওয়া হয়েছে', 'Answered')}: {sel.reply.label}</p>
                 <p className="bn mt-1">{sel.reply.text}</p>
-                <p className="mt-2 text-xs text-stone-500">{tx('কৃষক SMS ও অ্যাপে পাবেন (ডেমো: কৃষকের ইতিহাস পেজে দেখুন)।', 'The farmer gets it by SMS and in the app (demo: see the History page).')}</p>
+                <p className="mt-2 text-xs text-stone-500">{tx('কৃষক অ্যাপে পাবেন, নম্বর দিলে SMS-এও (ডেমো: কৃষকের ইতিহাস পেজে দেখুন)।', 'The farmer sees it in the app, and by SMS if they added a number (demo: see the History page).')}</p>
               </div>
             ) : (
               <div className="mt-6 grid gap-3">
