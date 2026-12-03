@@ -7,7 +7,7 @@ AETHERMIND 2026 National Innovation Challenge (BRAC University Computer Club) ·
 
 | Round 1 link | |
 |---|---|
-| Live prototype | _add the Vercel link here_ |
+| Live prototype | https://agroleaf-aethermind.vercel.app |
 | Pitch deck (PDF) | _add the Google Drive link here_ |
 | Video pitch | _add the YouTube link here_ |
 
