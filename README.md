@@ -36,12 +36,14 @@ AgroLeaf AI is a Bangla-first web app (PWA) for low-end phones.
 2. **Input checks** for file type, light, blur, and a rice / not-rice gate. Bad input is rejected *before* any diagnosis.
 3. **On-device model** that screens 6 rice leaf conditions (blast, brown spot, leaf smut, sheath blight, tungro, healthy) in the browser. It needs no server and works on weak networks.
 4. **Trust layer:** calibrated confidence plus conformal prediction decide one of **three honest answers**:
-   - **Confident:** the condition, severity, a 7-day action plan, a "why" heatmap and Bangla voice.
+   - **Confident:** the condition, how much of the leaf is affected (severity), growth-stage-aware advice, a 7-day action plan, a "why" heatmap, Bangla voice and a printable report.
    - **Top-2:** both conditions, **two symptom questions** that separate them, and a retake tip.
    - **I am not sure:** a ready-to-read case summary for **Krishi Call Centre 16123**, or the case goes to an agriculture officer with consent.
 5. **Officer console:** officers answer escalated cases in Bangla. The farmer sees the reply in the app, and every confirmed answer becomes reviewed training data.
 6. **Weather risk:** a forecast-based blast risk alert per division.
-7. **District trend dashboard:** anonymised disease counts for DAE, BRRI, NGOs and insurers.
+7. **District trend dashboard and outbreak alerts:** anonymised disease counts for DAE, BRRI, NGOs and insurers; a district is flagged when weekly cases double.
+8. **Farmer feedback:** "did this match?" on every answer; "no" answers go to officer review and become labels.
+9. **Disease library and common questions** in Bangla, readable without a scan (offline storage planned).
 
 The app **never names pesticides or doses**. It gives next actions and sends farmers to neutral experts.
 
@@ -113,14 +115,17 @@ The prototype is frontend only (React, TypeScript, Vite, Tailwind CSS), with a B
 
 | Screen | Route | What to try |
 |---|---|---|
-| Home | `#/home` | Crop picker, the three answer types, judges' 60-second tour |
+| Home | `#/home` | Outbreak alert (sample), today vs with AgroLeaf, crop picker, the three answer types, judges' 60-second tour |
 | Scan | `#/scan` | Camera or gallery upload, or 8 sample photos; quality meters; step-by-step check animation |
-| Result | `#/result` | Confident / top-2 / not sure / not rice / blurry; heatmap, voice, share, 7-day plan, symptom questions, consent and send to officer |
+| Result | `#/result` | Confident / top-2 / not sure / not rice / blurry; severity gauge, growth-stage advice, heatmap, voice, share, 7-day plan, symptom questions, farmer feedback, consent and send to officer |
+| Report | `#/report` | One-page screening report to print or save as PDF for an officer or UDC |
 | History | `#/history` | Past scans, officer replies, 7-day comparison, delete all |
 | Weather risk | `#/weather` | Blast risk by division (simulated forecast) |
+| Disease library | `#/library` | 6 conditions, look-alike tips, symptom search, common farmer questions |
 | Officer console | `#/officer` | Reply to a case; the reply appears on the farmer's Home and History |
 | Trends | `#/trends` | District dashboard (simulated data) |
-| Business | `#/business` | Lean Canvas, pricing, unit economics, alternatives, SDG |
+| Business | `#/business` | Lean Canvas, pricing, unit economics, market size, personas, feature comparison, 3-year projection, pilot budget, risks |
+| SDG impact | `#/impact` | Theory of change, baseline → target indicators, live impact counters from the demo |
 | How it works | `#/about` | Problem numbers, architecture, technology, 10-day plan |
 
 **For an uploaded photo**, the prototype asks which answer type to show, because there is no model yet. Uploaded photos stay in the browser and are never sent anywhere.
@@ -134,6 +139,8 @@ npm run dev
 ```
 
 Production build: `npm run build` (output in `web/dist`). Vercel: Root Directory `web`.
+
+How each judging criterion is covered: [`docs/RUBRIC_MAP.md`](docs/RUBRIC_MAP.md).
 
 ## 8. Rules compliance
 

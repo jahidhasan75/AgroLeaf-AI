@@ -1,13 +1,14 @@
-import { ArrowRight, Bell, Camera, CheckCircle2, CloudRain, HelpCircle, ListChecks, Phone, ShieldCheck, Sparkles, Volume2, WifiOff } from 'lucide-react'
+import { AlertOctagon, ArrowRight, Bell, Clock, Camera, CheckCircle2, CloudRain, HelpCircle, ListChecks, Phone, ShieldCheck, Sparkles, Volume2, WifiOff } from 'lucide-react'
 import { useLang } from '../lib/i18n'
 import { useStore } from '../lib/store'
+import { OUTBREAK } from '../data/extras'
 
 const CROPS = [
   { bn: 'ধান', en: 'Rice', on: true }, { bn: 'আলু', en: 'Potato' }, { bn: 'পাট', en: 'Jute' }, { bn: 'বেগুন', en: 'Brinjal' }, { bn: 'টমেটো', en: 'Tomato' },
 ]
 
 export default function Home() {
-  const { tx, num } = useLang()
+  const { tx, t, num } = useLang()
   const { cases } = useStore()
   const replied = cases.find((c) => c.reply)
 
@@ -67,6 +68,13 @@ export default function Home() {
       </section>
 
       <div className="max-w-6xl mx-auto px-4 space-y-12 pb-12">
+        {/* Outbreak alert (simulated) */}
+        <a href="#/weather" className="mt-8 flex items-start gap-3 rounded-2xl bg-red-50 border border-red-200 p-4 hover:border-red-400">
+          <AlertOctagon className="text-red-700 shrink-0 mt-0.5" />
+          <div className="flex-1"><p className="font-semibold text-red-900">{t(OUTBREAK.title)}</p><p className="text-sm text-red-800">{t(OUTBREAK.body)}</p></div>
+          <ArrowRight className="text-red-400 shrink-0" />
+        </a>
+
         {/* Officer reply notification (works with the officer console demo) */}
         {replied && (
           <a href="#/history" className="pop flex items-center gap-3 rounded-2xl bg-white border border-paddy-200 p-4 hover:border-paddy-500">
@@ -112,6 +120,31 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Today vs with AgroLeaf */}
+        <section>
+          <h2 className="text-xl font-bold text-paddy-900">{tx('আজ কৃষক কী করেন, আর AgroLeaf দিয়ে কী বদলায়', 'What a farmer does today, and what changes')}</h2>
+          <div className="mt-4 grid md:grid-cols-2 gap-4 text-sm">
+            <div className="rounded-3xl bg-stone-100 border border-stone-200 p-5">
+              <p className="font-semibold text-stone-700">{tx('আজ', 'Today')}</p>
+              <ol className="mt-3 space-y-2">
+                {[tx('পাতায় দাগ দেখেন, প্রতিবেশীকে জিজ্ঞেস করেন', 'Sees spots, asks a neighbour'), tx('দোকানদার একটা কীটনাশক দেন, প্রায়ই ভুলটা', 'The shop sells a pesticide, often the wrong one'), tx('কর্মকর্তার জন্য দিনের পর দিন অপেক্ষা (১ জন ~১,৩০০ পরিবারের জন্য)', 'Waits days for an officer (1 per ~1,300 households)'), tx('ততদিনে রোগ ছড়িয়ে যায়', 'Meanwhile the disease spreads')].map((x, i) => (
+                  <li key={i} className="flex gap-2"><span className="grid place-items-center size-6 rounded-full bg-stone-300 text-xs shrink-0">{num(i + 1)}</span>{x}</li>
+                ))}
+              </ol>
+              <p className="mt-4 flex items-center gap-2 font-semibold text-stone-700"><Clock size={16} />{tx('পরামর্শ পেতে ~৭ দিন', '~7 days to advice')}</p>
+            </div>
+            <div className="rounded-3xl bg-paddy-50 border border-paddy-200 p-5">
+              <p className="font-semibold text-paddy-900">{tx('AgroLeaf দিয়ে', 'With AgroLeaf')}</p>
+              <ol className="mt-3 space-y-2">
+                {[tx('পাতার ছবি তোলেন, ছবির মান যাচাই হয়', 'Takes a leaf photo, quality is checked'), tx('নিশ্চিত হলে বাংলায় রোগ, তীব্রতা ও ৭ দিনের করণীয়', 'If confident: condition, severity and a 7-day plan in Bangla'), tx('নিশ্চিত না হলে সম্মতি নিয়ে কর্মকর্তার কাছে কেস', 'If not sure: a consented case goes to an officer'), tx('কীটনাশকের নাম নয়, নিরপেক্ষ পরামর্শ', 'Neutral advice, no pesticide names')].map((x, i) => (
+                  <li key={i} className="flex gap-2"><span className="grid place-items-center size-6 rounded-full bg-paddy-700 text-white text-xs shrink-0">{num(i + 1)}</span>{x}</li>
+                ))}
+              </ol>
+              <p className="mt-4 flex items-center gap-2 font-semibold text-paddy-900"><Clock size={16} />{tx('লক্ষ্য: ≤ ২ দিনে পরামর্শ', 'Target: advice in ≤ 2 days')}</p>
+            </div>
+          </div>
+        </section>
+
         {/* Tips + weather teaser + call */}
         <section className="grid lg:grid-cols-3 gap-4">
           <div className="lg:col-span-2 rounded-3xl bg-white border border-stone-200 p-6">
@@ -142,7 +175,7 @@ export default function Home() {
               ['#/scan?samples', tx('১. ৮টা নমুনা ছবির যেকোনোটা স্ক্যান করুন, বা নিজের ছবি দিন', '1. Scan any of 8 sample photos, or upload your own')],
               ['#/scan?try=tungro', tx('২. "আমি নিশ্চিত নই" দেখুন ও কর্মকর্তাকে পাঠান', '2. See "I am not sure" and send it to an officer')],
               ['#/officer', tx('৩. কর্মকর্তা হিসেবে উত্তর দিন, কৃষকের ইতিহাসে দেখুন', '3. Reply as the officer, see it in farmer history')],
-              ['#/business', tx('৪. বিজনেস মডেল ও SDG ২.৩', '4. Business model and SDG 2.3')],
+              ['#/business', tx('৪. বিজনেস মডেল, বাজার ও SDG প্রভাব', '4. Business model, market and SDG impact')],
             ].map(([h, l]) => (
               <a key={h as string} href={h as string} className="rounded-2xl bg-white/10 hover:bg-white/20 p-4">{l}</a>
             ))}

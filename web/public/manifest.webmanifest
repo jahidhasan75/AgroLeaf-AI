@@ -1,0 +1,11 @@
+{
+  "name": "AgroLeaf AI · ধানপাতার রোগ",
+  "short_name": "AgroLeaf",
+  "description": "Rice leaf screening for Bangladeshi farmers (Round 1 prototype, sample data)",
+  "start_url": "/#/home",
+  "display": "standalone",
+  "background_color": "#faf7ef",
+  "theme_color": "#163a16",
+  "lang": "bn",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

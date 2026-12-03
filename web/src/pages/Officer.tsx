@@ -5,6 +5,7 @@ import { OUTCOMES, store, useStore } from '../lib/store'
 import { DISEASES } from '../data/diseases'
 
 const LABELS = ['Leaf blast', 'Brown spot', 'Leaf smut', 'Sheath blight', 'Tungro', 'Healthy', 'Field visit needed']
+const LABEL_BN: Record<string, string> = { 'Leaf blast': 'ব্লাস্ট রোগ', 'Brown spot': 'বাদামি দাগ রোগ', 'Leaf smut': 'পাতার স্মাট', 'Sheath blight': 'খোলপোড়া রোগ', Tungro: 'টুংরো রোগ', Healthy: 'সুস্থ', 'Field visit needed': 'জমি দেখা দরকার' }
 
 export default function Officer() {
   const { tx, t, num } = useLang()
@@ -61,14 +62,14 @@ export default function Officer() {
             </div>
             {sel.reply ? (
               <div className="mt-6 rounded-2xl bg-green-50 border border-green-200 p-4 text-sm">
-                <p className="font-semibold">{tx('উত্তর দেওয়া হয়েছে', 'Answered')}: {sel.reply.label}</p>
+                <p className="font-semibold">{tx('উত্তর দেওয়া হয়েছে', 'Answered')}: {tx(LABEL_BN[sel.reply.label] ?? sel.reply.label, sel.reply.label)}</p>
                 <p className="bn mt-1">{sel.reply.text}</p>
                 <p className="mt-2 text-xs text-stone-500">{tx('কৃষক অ্যাপে পাবেন, নম্বর দিলে SMS-এও (ডেমো: কৃষকের ইতিহাস পেজে দেখুন)।', 'The farmer sees it in the app, and by SMS if they added a number (demo: see the History page).')}</p>
               </div>
             ) : (
               <div className="mt-6 grid gap-3">
                 <label className="text-sm font-medium">{tx('আপনার রোগ নির্ণয়', 'Your diagnosis')}
-                  <select value={label} onChange={(e) => setLabel(e.target.value)} className="mt-1 w-full rounded-xl border border-stone-300 p-2.5">{LABELS.map((l) => <option key={l}>{l}</option>)}</select>
+                  <select value={label} onChange={(e) => setLabel(e.target.value)} className="mt-1 w-full rounded-xl border border-stone-300 p-2.5">{LABELS.map((l) => <option key={l} value={l}>{tx(LABEL_BN[l], l)}</option>)}</select>
                 </label>
                 <label className="text-sm font-medium">{tx('কৃষককে উত্তর (বাংলায়)', 'Reply to farmer (Bangla)')}
                   <textarea rows={3} value={text} onChange={(e) => setText(e.target.value)} className="bn mt-1 w-full rounded-xl border border-stone-300 p-2.5 text-sm" />

@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
 import {
   AlertTriangle, ArrowLeft, Ban, CalendarDays, Check, CheckCircle2, CloudRain, Eye, EyeOff, HelpCircle, Phone, RotateCcw,
-  Send, Share2, ShieldAlert, Volume2, X,
+  FileText, Gauge, Send, Share2, ShieldAlert, Sprout, ThumbsDown, ThumbsUp, Volume2, X,
 } from 'lucide-react'
 import { useLang, type Txt } from '../lib/i18n'
 import { OUTCOMES, store, useStore, type Case } from '../lib/store'
 import { DISEASES, type ClassId } from '../data/diseases'
+import { RISK_UI, STAGES, STAGE_RISK, STAGE_TIP, sevBand, type Stage } from '../data/extras'
 
 const TIER: Record<string, { label: Txt; tone: string; icon: React.ReactNode }> = {
   high: { label: { bn: 'নিশ্চিত ফলাফল', en: 'Confident result' }, tone: 'bg-green-50 border-green-300 text-green-900', icon: <CheckCircle2 className="text-green-700" /> },
@@ -29,7 +30,9 @@ const QUESTIONS: { q: Txt; yes: ClassId }[] = [
 
 export default function Result() {
   const { tx, t, num, lang } = useLang()
-  const { current } = useStore()
+  const { current, feedback } = useStore()
+  const [stage, setStage] = useState<Stage>(() => (localStorage.getItem('agroleaf.stage') as Stage) || 'tillering')
+  const pickStage = (s: Stage) => { setStage(s); localStorage.setItem('agroleaf.stage', s) }
   const [heat, setHeat] = useState(false)
   const [tab, setTab] = useState<'symptoms' | 'causes' | 'prevention'>('symptoms')
   const [answers, setAnswers] = useState<Record<number, boolean>>({})
@@ -156,8 +159,51 @@ export default function Result() {
             <div className="mt-4 flex flex-wrap gap-2">
               <button onClick={speak} className="inline-flex items-center gap-2 rounded-full bg-white border border-stone-300 px-4 py-2 text-sm"><Volume2 size={16} />{tx('শুনুন', 'Listen')}</button>
               <button onClick={share} className="inline-flex items-center gap-2 rounded-full bg-white border border-stone-300 px-4 py-2 text-sm">{copied ? <Check size={16} /> : <Share2 size={16} />}{copied ? tx('কপি হয়েছে', 'Copied') : tx('শেয়ার', 'Share')}</button>
+              {isDiag && <a href="#/report" className="inline-flex items-center gap-2 rounded-full bg-white border border-stone-300 px-4 py-2 text-sm"><FileText size={16} />{tx('রিপোর্ট', 'Report')}</a>}
             </div>
           </div>
+
+          {/* CONFIDENT: severity estimate (sample) */}
+          {o.tier === 'high' && o.sevPct !== undefined && (() => {
+            const b = sevBand(o.sevPct)
+            return (
+              <div className="rounded-3xl bg-white border border-stone-200 p-5">
+                <p className="font-semibold text-paddy-900 flex items-center gap-2"><Gauge size={18} />{tx('রোগ কতটা ছড়িয়েছে', 'How far it has spread')}</p>
+                <div className="mt-3 flex items-end gap-3"><span className={`text-4xl font-bold ${b.cls}`}>{num(o.sevPct)}%</span><span className="pb-1 text-sm">{tx('পাতার অংশ আক্রান্ত', 'of the leaf area affected')} · <b className={b.cls}>{t(b.label)}</b></span></div>
+                <div className="mt-3 relative h-3 rounded-full bg-gradient-to-r from-green-400 via-amber-400 to-red-500">
+                  <span className="absolute -top-1 size-5 rounded-full bg-white border-2 border-stone-800" style={{ left: `calc(${Math.min(o.sevPct * 2, 100)}% - 10px)` }} />
+                </div>
+                <div className="mt-1 flex justify-between text-[11px] text-stone-500"><span>{tx('হালকা <৫%', 'Mild <5%')}</span><span>{tx('মাঝারি ৫-২৫%', 'Moderate 5-25%')}</span><span>{tx('গুরুতর >২৫%', 'Severe >25%')}</span></div>
+                <p className="mt-2 text-xs text-stone-500">{tx('নমুনা মান। পরিকল্পিত: হিটম্যাপের দাগের অংশ মেপে হিসাব।', 'Sample value. Planned: measured from the lesion area in the heatmap.')}</p>
+              </div>
+            )
+          })()}
+
+          {/* CONFIDENT: growth-stage-aware guidance */}
+          {o.tier === 'high' && top && (
+            <div className="rounded-3xl bg-white border border-stone-200 p-5">
+              <p className="font-semibold text-paddy-900 flex items-center gap-2"><Sprout size={18} />{tx('ধান এখন কোন পর্যায়ে?', 'What stage is your rice at?')}</p>
+              <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2">
+                {STAGES.map((st) => (
+                  <button key={st.id} onClick={() => pickStage(st.id)} aria-pressed={stage === st.id}
+                    className={`rounded-xl border p-2 text-left text-sm ${stage === st.id ? 'bg-paddy-900 text-white border-paddy-900' : 'bg-white border-stone-300'}`}>
+                    <b>{t(st.name)}</b><span className="block text-[11px] opacity-70">{t(st.days)}</span>
+                  </button>
+                ))}
+              </div>
+              {(() => {
+                const r = STAGE_RISK[top.id][stage]
+                const tip = STAGE_TIP[top.id]?.[stage]
+                return (
+                  <div className="pop mt-3 rounded-2xl bg-paddy-50 p-3 text-sm space-y-1" key={stage}>
+                    <span className={`inline-block text-xs rounded-full px-2 py-0.5 ${RISK_UI[r].cls}`}>{t(RISK_UI[r].label)}</span>
+                    {tip && <p className="font-medium">{t(tip)}</p>}
+                    <p className="text-stone-600">{t(STAGES.find((x) => x.id === stage)!.note)}</p>
+                  </div>
+                )
+              })()}
+            </div>
+          )}
 
           {/* TOP-2: symptom questions */}
           {o.tier === 'top2' && (
@@ -246,6 +292,23 @@ export default function Result() {
                 <p><b>{tx('আবহাওয়া সতর্কতা (নমুনা)', 'Weather alert (sample)')}:</b> {t(top.weather)} <a href="#/weather" className="underline">{tx('বিস্তারিত', 'Details')}</a></p>
               </div>
             </>
+          )}
+
+          {/* Farmer feedback: becomes a label for model review in the build phase */}
+          {isDiag && (
+            <div className="rounded-3xl bg-white border border-stone-200 p-5">
+              <p className="font-semibold text-paddy-900">{tx('উত্তরটা কি মিলেছে?', 'Did this answer match what you see?')}</p>
+              {feedback[current.id] ? (
+                <p className="pop mt-2 text-sm text-paddy-700 flex items-center gap-2"><Check size={16} />{tx('ধন্যবাদ! আপনার মতামত মডেল যাচাইয়ে কাজে লাগবে।', 'Thank you! Your answer helps us check the model.')}</p>
+              ) : (
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <button onClick={() => store.giveFeedback(current.id, 'right')} className="inline-flex items-center gap-2 rounded-full border border-stone-300 px-4 py-2 text-sm"><ThumbsUp size={16} />{tx('হ্যাঁ, মিলেছে', 'Yes')}</button>
+                  <button onClick={() => store.giveFeedback(current.id, 'wrong')} className="inline-flex items-center gap-2 rounded-full border border-stone-300 px-4 py-2 text-sm"><ThumbsDown size={16} />{tx('না, মেলেনি', 'No')}</button>
+                  <button onClick={() => store.giveFeedback(current.id, 'unsure')} className="inline-flex items-center gap-2 rounded-full border border-stone-300 px-4 py-2 text-sm"><HelpCircle size={16} />{tx('জানি না', "Don't know")}</button>
+                </div>
+              )}
+              <p className="mt-2 text-xs text-stone-500">{tx('"না" বললে কেসটা কর্মকর্তার যাচাইয়ের তালিকায় যাবে (বিল্ড পর্যায়ে)।', '"No" answers go to the officer review queue (build phase).')}</p>
+            </div>
           )}
 
           <p className="rounded-2xl bg-stone-100 p-3 text-xs text-stone-600">{tx('আমরা কোনো কীটনাশকের নাম বা মাত্রা বলি না। ওষুধ ব্যবহারের আগে উপসহকারী কৃষি কর্মকর্তার পরামর্শ নিন।', 'We never name pesticides or doses. Ask your local agriculture officer before using any chemical.')}</p>

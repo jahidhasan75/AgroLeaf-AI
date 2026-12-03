@@ -67,9 +67,9 @@ export default function Trends() {
 
       <div className="mt-6 grid md:grid-cols-3 gap-4 text-sm">
         {[
-          ['Alert rule (planned)', 'Flag a district when weekly blast cases double versus its 4-week average, then notify the upazila officer.'],
-          ['Who pays', 'Institutional subscription for NGOs, agri-insurers and research partners; free for DAE during the pilot.'],
-          ['Privacy', 'No names, phone numbers or GPS points. Upazila is the smallest unit. Farmers opt in per case.'],
+          [tx('সতর্কতার নিয়ম (পরিকল্পিত)', 'Alert rule (planned)'), tx('কোনো জেলায় সাপ্তাহিক ব্লাস্ট কেস ৪ সপ্তাহের গড়ের দ্বিগুণ হলে উপজেলা কর্মকর্তাকে জানানো হবে।', 'Flag a district when weekly blast cases double versus its 4-week average, then notify the upazila officer.')],
+          [tx('কে টাকা দেয়', 'Who pays'), tx('NGO, শস্য বীমা ও গবেষণা প্রতিষ্ঠানের সাবস্ক্রিপশন; পাইলটে DAE-র জন্য বিনামূল্যে।', 'Institutional subscription for NGOs, agri-insurers and research partners; free for DAE during the pilot.')],
+          [tx('গোপনীয়তা', 'Privacy'), tx('নাম, ফোন নম্বর বা GPS নেই। সবচেয়ে ছোট একক উপজেলা। প্রতি কেসে কৃষকের সম্মতি।', 'No names, phone numbers or GPS points. Upazila is the smallest unit. Farmers opt in per case.')],
         ].map(([h, p]) => (
           <div key={h} className="rounded-2xl bg-paddy-50 p-5"><p className="font-semibold">{h}</p><p className="mt-1 text-stone-600">{p}</p></div>
         ))}
