@@ -4,7 +4,7 @@ import {
   FileText, Gauge, Send, Share2, ShieldAlert, Sprout, ThumbsDown, ThumbsUp, Volume2, X,
 } from 'lucide-react'
 import { useLang, type Txt } from '../lib/i18n'
-import { OUTCOMES, store, useStore, type Case } from '../lib/store'
+import { OUTCOMES, PLACES, PLACE_BN, store, useStore, type Case } from '../lib/store'
 import { DISEASES, type ClassId } from '../data/diseases'
 import { RISK_UI, STAGES, STAGE_RISK, STAGE_TIP, sevBand, type Stage } from '../data/extras'
 
@@ -112,7 +112,7 @@ export default function Result() {
             {o.tier === 'high' && top && (
               <>
                 <h1 className="mt-2 text-3xl font-bold text-paddy-900">{t(top.name)}</h1>
-                <p className="text-sm text-stone-600 italic">{top.sci}</p>
+                <p className="text-sm text-stone-600 italic">{t(top.sci)}</p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   <span className={`text-xs rounded-full px-2.5 py-1 font-medium ${SEV[top.severity].cls}`}>{t(SEV[top.severity].label)}</span>
                 </div>
@@ -231,7 +231,7 @@ export default function Result() {
               <p className="font-semibold text-paddy-900">{tx('বিশেষজ্ঞের সাহায্য নিন', 'Get an expert to look')}</p>
               <div className="mt-3 rounded-2xl bg-stone-50 border border-dashed border-stone-300 p-4 text-sm">
                 <p className="text-xs text-stone-500 mb-1">{tx('১৬১২৩-এ কল করলে এটা বলুন', 'Say this when you call 16123')}</p>
-                <p className="bn">"আমার ধানের পাতায় সমস্যা। অ্যাপ বলছে {o.probs.slice(0, 2).map((p) => DISEASES[p.id].name.bn).join(' বা ')} হতে পারে, তবে অ্যাপ নিশ্চিত নয়। কেস নম্বর {current.id}।"</p>
+                <p>{tx(`"আমার ধানের পাতায় সমস্যা। অ্যাপ বলছে ${o.probs.slice(0, 2).map((p) => DISEASES[p.id].name.bn).join(' বা ')} হতে পারে, তবে অ্যাপ নিশ্চিত নয়। কেস নম্বর ${current.id}।"`, `"My rice leaves have a problem. The app says it may be ${o.probs.slice(0, 2).map((p) => DISEASES[p.id].name.en).join(' or ')}, but it is not sure. Case number ${current.id}."`)}</p>
               </div>
               <div className="mt-3 grid sm:grid-cols-2 gap-2">
                 <a href="tel:16123" className="rounded-2xl bg-paddy-700 text-white py-3 flex items-center justify-center gap-2 font-semibold"><Phone size={18} />{tx('১৬১২৩-এ কল করুন', 'Call 16123')}</a>
@@ -340,7 +340,7 @@ function ConsentModal({ onClose, onSend }: { onClose: () => void; onSend: (note:
         </ul>
         <label className="block mt-4 text-sm font-medium">{tx('উপজেলা', 'Upazila')}
           <select value={place} onChange={(e) => setPlace(e.target.value)} className="mt-1 w-full rounded-xl border border-stone-300 p-2.5">
-            {['Sadar, Mymensingh', 'Gaibandha Sadar, Gaibandha', 'Sylhet Sadar, Sylhet', 'Bogura Sadar, Bogura', 'Barishal Sadar, Barishal'].map((p) => <option key={p}>{p}</option>)}
+            {PLACES.map((p) => <option key={p} value={p}>{tx(PLACE_BN[p], p)}</option>)}
           </select>
         </label>
         <label className="block mt-3 text-sm font-medium">{tx('কী দেখছেন? (ঐচ্ছিক)', 'What do you see? (optional)')}

@@ -24,7 +24,8 @@ A farmer who sees spots needs an answer within days. In practice:
 - There are about **16.8 million farm households** (Agriculture Census 2019) and about **13,000 field officers (SAAOs)**, one per block. That is roughly **one officer per 1,300 households** (our arithmetic).
 - The Krishi Call Centre 16123 took **92,094 calls in a year** (BSS, July 2025 to June 2026), well under one call per 100 farm households, and the agent on the phone cannot see the leaf.
 - The nearest advice is often the input dealer, who also sells the chemical. Bangladesh used **40,832 t of pesticide in 2024**, up from 38,648 t in 2023 (BCPA data, The Daily Star).
-- Photo apps such as Plantix (10M+ installs) always return an answer, even for a banana leaf or a blurry photo. One confident wrong answer is enough to lose a farmer's trust.
+- Photo diagnosis already exists: Plantix (10M+ installs) and BRRI's own **Rice Solution** app (2023) diagnose from a photo. But a standard image classifier must pick one of the diseases it knows, so without a rejection step it labels even a blurry or non-rice photo as some disease. In public descriptions of these apps we found no promise to say "not sure" and hand the case to an officer. One confident wrong answer is enough to lose a farmer's trust.
+- The AETHERMIND rulebook (section 2.1) names this exact problem: farmers "cannot easily reach farming experts to check sick crops", which "leads to using too many chemicals".
 
 **Root cause:** farmers cannot get a fast diagnosis they can trust, and no tool admits when it does not know.
 
@@ -58,8 +59,9 @@ The app **never names pesticides or doses**. It gives next actions and sends far
 
 | Existing alternative | Gap AgroLeaf AI fills |
 |---|---|
-| Plantix (global AI crop doctor) | Not Bangla-first for rice; always answers |
-| BRRI "Rice Solution" app, IRRI Rice Doctor | Question-based guides; no photo screening with abstention |
+| Plantix (global AI crop doctor, supports Bengali) | Links users to pesticide sellers; no public evidence of "not sure" or officer hand-off |
+| BRRI "Rice Solution" app (2023, photo-based AI diagnosis) | The closest local alternative. No public evidence of input rejection, "not sure" answers or a consented officer hand-off; we would integrate with BRRI rather than compete |
+| IRRI Rice Doctor | Question-based diagnostic key, not photo-based |
 | Krishi Call Centre 16123 | Cannot see the leaf; we send a case summary |
 | Local input dealer | Conflict of interest; we route to neutral officers |
 
@@ -84,7 +86,7 @@ Inference runs on the phone, so the **server cost per scan is close to zero**. C
 
 | SDG target | How AgroLeaf AI contributes | What we will measure |
 |---|---|---|
-| **2.3** Double the productivity and incomes of small-scale food producers (indicators 2.3.1, 2.3.2) | Earlier, correct diagnosis protects smallholder yield | Pilot (1,000 farmers): symptom-to-advice time cut from about a week to ≤ 2 days; ≥ 85% expert agreement on confident answers |
+| **2.3** Double the productivity and incomes of small-scale food producers (indicators 2.3.1, 2.3.2) | Earlier, correct diagnosis protects smallholder yield | Pilot (1,000 farmers): advice within ≤ 2 days of the first scan (baseline has no published figure; measured in pilot week 1); ≥ 85% expert agreement on confident answers |
 | **2.4** Sustainable, resilient food production (indicator 2.4.1, pesticide-management sub-indicator) | No blanket pesticide advice; uncertain cases go to experts | ≥ 90% of "not sure" cases answered by an expert within 48 h; ≥ 20% of farmers report an avoided spray |
 
 ## 6. Architecture (planned for the 11-20 Dec build)

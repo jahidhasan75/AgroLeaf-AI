@@ -37,7 +37,7 @@ export default function Library() {
                   <img src={`/samples/${id}.jpg`} alt="" className="size-16 rounded-xl object-cover shrink-0" />
                   <div className="flex-1 min-w-0">
                     <p className="font-semibold text-lg">{t(x.name)}</p>
-                    <p className="text-xs text-stone-500 italic truncate">{x.sci}</p>
+                    <p className="text-xs text-stone-500 italic truncate">{t(x.sci)}</p>
                   </div>
                   <span className={`text-xs rounded-full px-2 py-1 ${SEV[x.severity][0]}`}>{tx(SEV[x.severity][1], SEV[x.severity][2])}</span>
                   <ChevronDown className={`transition ${isOpen ? 'rotate-180' : ''}`} />

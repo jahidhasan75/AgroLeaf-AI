@@ -1,6 +1,6 @@
 import { AlertOctagon, ArrowRight, Bell, Clock, Camera, CheckCircle2, CloudRain, HelpCircle, ListChecks, Phone, ShieldCheck, Sparkles, Volume2, WifiOff } from 'lucide-react'
 import { useLang } from '../lib/i18n'
-import { useStore } from '../lib/store'
+import { noteIn, useStore } from '../lib/store'
 import { OUTBREAK } from '../data/extras'
 
 const CROPS = [
@@ -8,7 +8,7 @@ const CROPS = [
 ]
 
 export default function Home() {
-  const { tx, t, num } = useLang()
+  const { tx, t, num, lang } = useLang()
   const { cases } = useStore()
   const replied = cases.find((c) => c.reply)
 
@@ -81,7 +81,7 @@ export default function Home() {
             <span className="grid place-items-center size-10 rounded-full bg-paddy-100 text-paddy-700"><Bell size={20} /></span>
             <div className="flex-1 min-w-0">
               <p className="font-semibold">{tx('কৃষি কর্মকর্তা উত্তর দিয়েছেন', 'An agriculture officer replied')} · {replied.id}</p>
-              <p className="text-sm text-stone-600 truncate bn">{replied.reply!.text}</p>
+              <p className="text-sm text-stone-600 truncate">{noteIn(replied.reply!.text, lang)}</p>
             </div>
             <ArrowRight className="text-stone-400" />
           </a>
@@ -104,7 +104,7 @@ export default function Home() {
         {/* Three honest answers */}
         <section>
           <h2 className="text-xl font-bold text-paddy-900">{tx('তিন ধরনের উত্তর, আন্দাজ নয়', 'Three honest answers')}</h2>
-          <p className="text-stone-600 mt-1">{tx('অন্য অ্যাপ সবসময় একটা উত্তর দেয়। না জানলে আমরা সেটা স্বীকার করি।', 'Other apps always answer. We know when we do not know.')}</p>
+          <p className="text-stone-600 mt-1">{tx('সাধারণ ছবি-মডেল সবসময় কোনো একটা রোগের নাম বলে। না জানলে আমরা সেটা স্বীকার করি।', 'A standard image model always names some disease. We say so when we do not know.')}</p>
           <div className="mt-5 grid md:grid-cols-3 gap-4">
             {[
               { c: 'bg-green-50 border-green-200', i: <CheckCircle2 className="text-green-700" />, h: tx('নিশ্চিত', 'Confident'), p: tx('রোগের নাম, তীব্রতা, ৭ দিনের করণীয় আর বাংলা ভয়েস।', 'Condition, severity, a 7-day action plan and Bangla voice.'), s: 'blast' },
@@ -127,11 +127,11 @@ export default function Home() {
             <div className="rounded-3xl bg-stone-100 border border-stone-200 p-5">
               <p className="font-semibold text-stone-700">{tx('আজ', 'Today')}</p>
               <ol className="mt-3 space-y-2">
-                {[tx('পাতায় দাগ দেখেন, প্রতিবেশীকে জিজ্ঞেস করেন', 'Sees spots, asks a neighbour'), tx('দোকানদার একটা কীটনাশক দেন, প্রায়ই ভুলটা', 'The shop sells a pesticide, often the wrong one'), tx('কর্মকর্তার জন্য দিনের পর দিন অপেক্ষা (১ জন ~১,৩০০ পরিবারের জন্য)', 'Waits days for an officer (1 per ~1,300 households)'), tx('ততদিনে রোগ ছড়িয়ে যায়', 'Meanwhile the disease spreads')].map((x, i) => (
+                {[tx('পাতায় দাগ দেখেন, প্রতিবেশীকে জিজ্ঞেস করেন', 'Sees spots, asks a neighbour'), tx('দোকানদার একটা কীটনাশক দেন, প্রায়ই ভুলটা', 'The shop sells a pesticide, often the wrong one'), tx('কর্মকর্তার জন্য অপেক্ষা (১ জন কর্মকর্তা প্রায় ১,৩০০ পরিবারের জন্য)', 'Waits for an officer (1 officer for about 1,300 households)'), tx('ততদিনে রোগ ছড়িয়ে যায়', 'Meanwhile the disease spreads')].map((x, i) => (
                   <li key={i} className="flex gap-2"><span className="grid place-items-center size-6 rounded-full bg-stone-300 text-xs shrink-0">{num(i + 1)}</span>{x}</li>
                 ))}
               </ol>
-              <p className="mt-4 flex items-center gap-2 font-semibold text-stone-700"><Clock size={16} />{tx('পরামর্শ পেতে ~৭ দিন', '~7 days to advice')}</p>
+              <p className="mt-4 flex items-center gap-2 font-semibold text-stone-700"><Clock size={16} />{tx('পরামর্শ পেতে কত দিন লাগে, তার প্রকাশিত হিসাব নেই; পাইলটে মাপব', 'No published figure for days to advice; we measure it in the pilot')}</p>
             </div>
             <div className="rounded-3xl bg-paddy-50 border border-paddy-200 p-5">
               <p className="font-semibold text-paddy-900">{tx('AgroLeaf দিয়ে', 'With AgroLeaf')}</p>

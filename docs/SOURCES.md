@@ -15,4 +15,17 @@ Checked on 3 December 2026. Our own arithmetic is marked as such.
 | Plantix | 10M+ Google Play installs | https://www.appbrain.com/dev/Plantix/ |
 | Rice share of cropped area | About 76% (BBS 2022-23) | https://www.daily-sun.com/business/871052 |
 | Pesticide use | 40,832 t in 2024, up from 38,648 t in 2023 (BCPA data) | https://www.thedailystar.net/news/bangladesh/news/17-highly-harmful-pesticides-widely-used-across-country-4043486 |
-| BRRI Rice Solution app | Existing government advisory app | https://www.dhakatribune.com/bangladesh/301860/brri-launches-rice-solution-mobile-app |
+| Upazilas | About 495 (count after three new upazilas were approved in 2021; later reports mention more) | https://thefinancialexpress.com.bd/national/government-approves-addition-of-three-new-upazilas-1627297859 |
+| BRRI Rice Solution | Launched Jan 2023; diagnoses rice diseases and pests from an uploaded photo with AI and gives management advice | https://www.dhakatribune.com/bangladesh/301860/brri-launches-rice-solution-mobile-app · https://bssnews.net/news/102881 |
+| Plantix | Supports Bengali among other languages; suggests pesticides and connects users with local input sellers | https://en.wikipedia.org/wiki/Plantix · https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-for-development/blog/detecting-and-managing-crop-pests-and-diseases-with-ai-insights-from-plantix/ |
+| IRRI Rice Doctor | Question-based diagnostic key for 80+ rice problems | https://www.irri.org/node/961 |
+| SDG 2.4.1 | "Proportion of agricultural area under productive and sustainable agriculture"; 11 sub-indicators, one is "management of pesticides" | https://unstats.un.org/sdgs/metadata/files/Metadata-02-04-01.pdf |
+| AETHERMIND rulebook | Section 2.1 lists "Crop Disease and Weather Advice" as an Agritech problem, with "Bangla AI camera apps" as a possible solution | `Aethermind 2026 Official Rulebook.pdf`, page 4 |
+
+## Our assumptions (not sourced facts)
+
+Prices (BDT 60,000 licence, BDT 299 Pro, BDT 25,000 data partner), 2,000 active farmers per upazila, ~150 serviceable upazilas, the cost base, the 3-year projection, the pilot budget, and every pilot target are planning assumptions. They are labelled as estimates or targets wherever they appear and will be replaced with pilot data. There is no published figure for how long a farmer waits for advice; we will measure it in pilot week 1.
+
+## Competitor table method
+
+The comparison in the prototype (`#/business`) marks a competitor ✓ or ✗ only where a source above says so. Everything else is "?" (not found in public sources). We did not test competitor apps hands-on.

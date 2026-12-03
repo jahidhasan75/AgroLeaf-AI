@@ -11,3 +11,14 @@
 | Label fully AI-generated images or video | 7.2 | No AI-generated images are used. Any AI-made media in the video or deck will carry a visible label |
 | Not a basic AI wrapper | 7.2 | Own model, own input checks, own calibration and abstention logic, own officer workflow |
 | Named SDG target with measurable indicators | 2.0 | Targets 2.3 and 2.4 with indicators in README section 5 |
+
+## Browser features used by the static prototype
+
+The prototype stays inside the "static frontend mockup or frontend-only UI prototype" allowed by rulebook 3.2 and 5.3:
+
+- **No server, database, outside API or AI model.** Every result comes from a fixed sample table in `web/src/lib/store.ts`.
+- **Browser storage (`localStorage`)** keeps the demo's scans, cases, replies, feedback and language choice on the visitor's own device. It is not a database schema and nothing leaves the browser.
+- **Browser speech (`speechSynthesis`) and share (`navigator.share`)** are built into the browser. They are not outside APIs and send no data to us.
+- **Uploaded photos** stay in memory as a browser blob URL and are never sent anywhere or stored.
+
+If the organisers read any of these as not allowed, they can be removed without changing the flow.

@@ -48,7 +48,7 @@ export default function Report() {
 
         {o.tier === 'high' && top && (
           <section className="mt-6 text-sm">
-            <h2 className="font-bold text-paddy-900">{t(top.name)} · <span className="italic font-normal text-stone-500">{top.sci}</span></h2>
+            <h2 className="font-bold text-paddy-900">{t(top.name)} · <span className="italic font-normal text-stone-500">{t(top.sci)}</span></h2>
             <p className="mt-1">{t(top.summary)}</p>
             <h3 className="mt-4 font-semibold">{tx('করণীয়', 'What to do')}</h3>
             <ol className="mt-1 list-decimal pl-5 space-y-1">
@@ -67,7 +67,7 @@ export default function Report() {
 
         <footer className="mt-8 border-t border-stone-200 pt-3 text-xs text-stone-500 space-y-1">
           <p>{tx('এটি প্রাথমিক স্ক্রিনিং, চূড়ান্ত রোগ নির্ণয় নয়। আমরা কোনো কীটনাশকের নাম বা মাত্রা বলি না। কৃষি কল সেন্টার: ১৬১২৩।', 'A first screening, not a final diagnosis. We never name pesticides or doses. Krishi Call Centre: 16123.')}</p>
-          <p>{tx('Round 1 প্রোটোটাইপ: ফলাফল নমুনা ডেটা।', 'Round 1 prototype: results are sample data.')} {top ? `${tx('তথ্যসূত্র', 'Source')}: ${top.source}` : ''}</p>
+          <p>{tx('রাউন্ড ১ প্রোটোটাইপ: ফলাফল নমুনা ডেটা।', 'Round 1 prototype: results are sample data.')} {top ? `${tx('তথ্যসূত্র', 'Source')}: ${top.source}` : ''}</p>
         </footer>
       </article>
     </div>

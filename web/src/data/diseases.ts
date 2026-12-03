@@ -7,7 +7,7 @@ export type Severity = 'none' | 'moderate' | 'high'
 export interface Disease {
   id: ClassId
   name: Txt
-  sci: string
+  sci: Txt
   severity: Severity
   summary: Txt
   symptoms: Txt[]
@@ -23,7 +23,7 @@ const d = (bn: string, en: string): Txt => ({ bn, en })
 
 export const DISEASES: Record<ClassId, Disease> = {
   blast: {
-    id: 'blast', name: d('ব্লাস্ট রোগ', 'Rice blast'), sci: 'Magnaporthe oryzae (fungus)', severity: 'high',
+    id: 'blast', name: d('ব্লাস্ট রোগ', 'Rice blast'), sci: d('Magnaporthe oryzae (ছত্রাক)', 'Magnaporthe oryzae (fungus)'), severity: 'high',
     summary: d('ছত্রাকজনিত রোগ। দ্রুত ছড়ায়, শীষে পৌঁছালে ফলন অনেক কমে যেতে পারে।', 'A fungal disease that spreads fast and can cut yield badly if it reaches the panicle.'),
     symptoms: [d('মাকু বা চোখের মতো দাগ, মাঝখানে ধূসর-সাদা, কিনারা বাদামি', 'Spindle or eye-shaped spots with grey-white centres and brown edges'), d('অনেক দাগ মিলে পাতা পুড়ে যাওয়ার মতো শুকিয়ে যায়', 'Spots merge and the leaf dries as if scorched')],
     causes: [d('বেশি ইউরিয়া, রাতে শিশির ও দিনে মেঘলা-আর্দ্র আবহাওয়া', 'Too much urea, night dew and cloudy humid days'), d('ঘন করে লাগানো চারা, বাতাস চলাচল কম', 'Dense planting with little air flow')],
@@ -34,7 +34,7 @@ export const DISEASES: Record<ClassId, Disease> = {
     source: 'IRRI Rice Knowledge Bank · BRRI',
   },
   brown_spot: {
-    id: 'brown_spot', name: d('বাদামি দাগ রোগ', 'Brown spot'), sci: 'Bipolaris oryzae (fungus)', severity: 'moderate',
+    id: 'brown_spot', name: d('বাদামি দাগ রোগ', 'Brown spot'), sci: d('Bipolaris oryzae (ছত্রাক)', 'Bipolaris oryzae (fungus)'), severity: 'moderate',
     summary: d('মাটিতে পুষ্টির ঘাটতি থাকলে বেশি হয়। নিয়ন্ত্রণ করা যায়।', 'Common where soil is poor in nutrients. Manageable with good care.'),
     symptoms: [d('তিলের দানার মতো ছোট গোল বাদামি দাগ', 'Small round brown spots, like sesame seeds'), d('দাগের চারপাশে হালকা হলুদ আভা', 'A faint yellow halo around spots')],
     causes: [d('পটাশ বা অন্যান্য পুষ্টির অভাব, খরা', 'Low potash or other nutrients, drought stress'), d('আক্রান্ত বীজ', 'Infected seed')],
@@ -45,7 +45,7 @@ export const DISEASES: Record<ClassId, Disease> = {
     source: 'IRRI Rice Knowledge Bank',
   },
   leaf_smut: {
-    id: 'leaf_smut', name: d('পাতার স্মাট (কালো দাগ)', 'Leaf smut'), sci: 'Entyloma oryzae (fungus)', severity: 'moderate',
+    id: 'leaf_smut', name: d('পাতার স্মাট (কালো দাগ)', 'Leaf smut'), sci: d('Entyloma oryzae (ছত্রাক)', 'Entyloma oryzae (fungus)'), severity: 'moderate',
     summary: d('সাধারণত হালকা রোগ, তবে বেশি হলে পাতা আগেভাগে শুকায়।', 'Usually mild, but heavy cases make leaves dry early.'),
     symptoms: [d('পাতায় ছোট, কালো, সামান্য উঁচু লম্বাটে দাগ', 'Tiny black, slightly raised, oblong spots on the leaf'), d('পাতার আগা ধূসর হয়ে ফেটে যেতে পারে', 'Leaf tips may turn grey and split')],
     causes: [d('বেশি নাইট্রোজেন সার', 'High nitrogen fertiliser'), d('আগের ফসলের আক্রান্ত খড়', 'Infected straw from the last crop')],
@@ -56,7 +56,7 @@ export const DISEASES: Record<ClassId, Disease> = {
     source: 'IRRI Rice Knowledge Bank',
   },
   sheath_blight: {
-    id: 'sheath_blight', name: d('খোলপোড়া রোগ', 'Sheath blight'), sci: 'Rhizoctonia solani (fungus)', severity: 'high',
+    id: 'sheath_blight', name: d('খোলপোড়া রোগ', 'Sheath blight'), sci: d('Rhizoctonia solani (ছত্রাক)', 'Rhizoctonia solani (fungus)'), severity: 'high',
     summary: d('গাছের খোলে শুরু হয়ে উপরে ওঠে। ঘন ও বেশি সার দেওয়া জমিতে বেশি হয়।', 'Starts on the sheath and climbs up. Worse in dense, heavily fertilised fields.'),
     symptoms: [d('খোল ও পাতায় ধূসর-সবুজ, ডিমের মতো বড় দাগ', 'Large grey-green oval patches on sheath and leaf'), d('দাগের কিনারা বাদামি, সাপের চামড়ার মতো নকশা', 'Brown edges, a snake-skin pattern')],
     causes: [d('ঘন চারা, বেশি ইউরিয়া, জমে থাকা পানি', 'Dense planting, high urea, standing water'), d('মাটিতে থাকা ছত্রাকের দানা', 'Fungal bodies left in the soil')],
@@ -67,7 +67,7 @@ export const DISEASES: Record<ClassId, Disease> = {
     source: 'IRRI Rice Knowledge Bank · BRRI',
   },
   tungro: {
-    id: 'tungro', name: d('টুংরো রোগ', 'Rice tungro'), sci: 'Tungro virus, spread by green leafhopper', severity: 'high',
+    id: 'tungro', name: d('টুংরো রোগ', 'Rice tungro'), sci: d('টুংরো ভাইরাস, সবুজ পাতাফড়িং ছড়ায়', 'Tungro virus, spread by green leafhopper'), severity: 'high',
     summary: d('ভাইরাসজনিত রোগ, সবুজ পাতাফড়িং ছড়ায়। গাছ খাটো ও হলুদ-কমলা হয়।', 'A viral disease spread by green leafhoppers. Plants turn short and yellow-orange.'),
     symptoms: [d('পাতা হলুদ থেকে কমলা, আগা থেকে শুরু', 'Leaves turn yellow to orange, starting at the tip'), d('গাছ খাটো, কুশি কম', 'Stunted plants with fewer tillers')],
     causes: [d('সবুজ পাতাফড়িং', 'Green leafhopper'), d('আক্রান্ত গাছ জমিতে থেকে যাওয়া', 'Infected plants left in the field')],
@@ -78,7 +78,7 @@ export const DISEASES: Record<ClassId, Disease> = {
     source: 'IRRI Rice Knowledge Bank',
   },
   healthy: {
-    id: 'healthy', name: d('সুস্থ ধানপাতা', 'Healthy leaf'), sci: '-', severity: 'none',
+    id: 'healthy', name: d('সুস্থ ধানপাতা', 'Healthy leaf'), sci: d('-', '-'), severity: 'none',
     summary: d('রোগের কোনো লক্ষণ দেখা যাচ্ছে না।', 'No signs of disease are visible.'),
     symptoms: [d('পাতা সমান সবুজ ও সতেজ', 'Leaf is evenly green and fresh')],
     causes: [d('সুষম সার ও ভালো পরিচর্যা', 'Balanced fertiliser and good care')],

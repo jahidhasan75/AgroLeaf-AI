@@ -20,7 +20,7 @@ export default function Impact() {
   ]
 
   const ROWS: [string, string, string, string, string][] = [
-    ['2.3', tx('রোগ দেখা থেকে পরামর্শ পেতে সময়', 'Time from first symptom to advice'), tx('~৭ দিন (কর্মকর্তার ভিজিটের অপেক্ষা)', '~7 days (waiting for an officer visit)'), tx('≤ ২ দিন', '≤ 2 days'), tx('অ্যাপের সময়চিহ্ন + পাইলট জরিপ', 'App timestamps + pilot survey')],
+    ['2.3', tx('রোগ দেখা থেকে পরামর্শ পেতে সময়', 'Time from first symptom to advice'), tx('প্রকাশিত তথ্য নেই; পাইলটের ১ম সপ্তাহে মাপা হবে', 'No published figure; measured in pilot week 1'), tx('≤ ২ দিন', '≤ 2 days'), tx('অ্যাপের সময়চিহ্ন + পাইলট জরিপ', 'App timestamps + pilot survey')],
     ['2.3', tx('পাইলটে কৃষক', 'Farmers reached in the pilot'), '0', tx('১,০০০ (২ উপজেলা)', '1,000 (2 upazilas)'), tx('সক্রিয় ইউজার গণনা', 'Active-user count')],
     ['2.3', tx('নিশ্চিত উত্তরে বিশেষজ্ঞের সম্মতি', 'Expert agreement on confident answers'), tx('মাপা হয়নি', 'not measured'), '≥ 85%', tx('কর্মকর্তা দৈবচয়নে কেস যাচাই করবেন', 'Officers re-check a random sample')],
     ['2.4', tx('"নিশ্চিত নই" কেসে ৪৮ ঘণ্টায় বিশেষজ্ঞের উত্তর', '"Not sure" cases answered by an expert in 48 h'), tx('কোনো ব্যবস্থা নেই', 'no channel exists'), '≥ 90%', tx('কর্মকর্তা কনসোলের লগ', 'Officer console log')],
@@ -61,7 +61,7 @@ export default function Impact() {
             </tbody>
           </table>
         </div>
-        <p className="mt-2 text-xs text-stone-500">{tx('বেসলাইন সংখ্যা আমাদের অনুমান; পাইলটের প্রথম সপ্তাহে জরিপ করে ঠিক করা হবে। ২.৪.১ = টেকসই কৃষির সূচক (কীটনাশক ব্যবস্থাপনা উপ-সূচক)।', 'Baselines are our estimates and will be fixed by a survey in pilot week 1. 2.4.1 = sustainable agriculture indicator (pesticide-management sub-indicator).')}</p>
+        <p className="mt-2 text-xs text-stone-500">{tx('লক্ষ্যগুলো আমাদের পরিকল্পনা, ফলাফল নয়। বেসলাইন পাইলটের প্রথম সপ্তাহে মাপা হবে। ২.৪.১ = "টেকসই ও উৎপাদনশীল কৃষির আওতায় জমির অনুপাত"; এর ১১টি উপ-সূচকের একটি "কীটনাশক ব্যবস্থাপনা" (FAO / UN SDG মেটাডেটা)। জাতীয় সূচক আমরা বদলাব না, আমাদের পাইলট-মাপকাঠি ওই উপ-সূচকের দিকেই।', 'Targets are plans, not results. Baselines are measured in pilot week 1. 2.4.1 = "proportion of agricultural area under productive and sustainable agriculture"; one of its 11 sub-indicators is "management of pesticides" (FAO / UN SDG metadata). We do not claim to move the national indicator; our pilot metric points at that sub-indicator.')}</p>
       </section>
 
       <section className="rounded-3xl bg-paddy-900 text-white p-6">

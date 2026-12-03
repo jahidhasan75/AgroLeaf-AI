@@ -148,7 +148,7 @@ export default function Scan() {
                 {current.uploaded && (
                   <div className="rounded-3xl bg-straw/25 border border-straw p-4">
                     <p className="text-sm font-semibold text-paddy-900 flex items-center gap-2"><FlaskConical size={16} />{tx('ডেমো: আপনার ছবির জন্য কোন ধরনের উত্তর দেখতে চান?', 'Demo: which answer type should your photo show?')}</p>
-                    <p className="text-xs text-stone-600 mt-1">{tx('Round 1-এ আসল মডেল নেই, তাই ফলাফল আপনি বেছে নিন।', 'Round 1 has no live model, so you pick the result type.')}</p>
+                    <p className="text-xs text-stone-600 mt-1">{tx('রাউন্ড ১-এ আসল মডেল নেই, তাই ফলাফল আপনি বেছে নিন।', 'Round 1 has no live model, so you pick the result type.')}</p>
                     <div className="mt-3 flex flex-wrap gap-2">
                       {UPLOAD_CHOICES.map((c) => (
                         <button key={c.key} onClick={() => store.setOutcome(c.key)}

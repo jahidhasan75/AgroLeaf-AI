@@ -46,6 +46,20 @@ export const UPLOAD_CHOICES: { key: keyof typeof OUTCOMES; label: Txt }[] = [
   { key: 'blurry', label: s('ঝাপসা', 'Blurry') },
 ]
 
+// Place names and seeded notes in both languages (the toggle must switch everything).
+export const PLACES = ['Sadar, Mymensingh', 'Gaibandha Sadar, Gaibandha', 'Sylhet Sadar, Sylhet', 'Bogura Sadar, Bogura', 'Barishal Sadar, Barishal']
+export const PLACE_BN: Record<string, string> = { 'Sadar, Mymensingh': 'সদর, ময়মনসিংহ', 'Gaibandha Sadar, Gaibandha': 'গাইবান্ধা সদর, গাইবান্ধা', 'Sylhet Sadar, Sylhet': 'সিলেট সদর, সিলেট', 'Bogura Sadar, Bogura': 'বগুড়া সদর, বগুড়া', 'Barishal Sadar, Barishal': 'বরিশাল সদর, বরিশাল' }
+export const NOTE_EN: Record<string, string> = {
+  'পাতার আগা হলুদ, গাছ খাটো লাগছে': 'Leaf tips yellow, plants look short',
+  'দ্বিতীয় ছবিতেও পরিষ্কার না': 'Still unclear in the second photo',
+  'একই জমিতে অনেক গাছে দাগ': 'Spots on many plants in the same field',
+  'জমিতে পানি ধরে রাখুন। ইউরিয়া আপাতত বন্ধ। কাল সকালে জমি দেখতে আসব।': 'Keep water in the field. Pause urea for now. I will visit tomorrow morning.',
+  'জমিতে পানি ধরে রাখুন। আক্রান্ত গাছ আলাদা করুন। কাল সকালে জমি দেখতে আসব।': 'Keep water in the field. Separate the affected plants. I will visit tomorrow morning.',
+  'পাতায় দাগ, নিশ্চিত নই': 'Spots on the leaf, not sure',
+}
+
+export const noteIn = (s: string, lang: 'bn' | 'en') => (lang === 'en' ? NOTE_EN[s] ?? s : s)
+
 // ---- tiny store with localStorage persistence ----
 export interface Scan { id: string; img: string; key: keyof typeof OUTCOMES; at: number; uploaded?: boolean }
 export interface Case { id: string; scanId?: string; img: string; key: keyof typeof OUTCOMES; at: number; place: string; note: string; reply?: { label: string; text: string; at: number } }

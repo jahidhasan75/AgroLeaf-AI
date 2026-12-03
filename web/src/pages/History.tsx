@@ -1,6 +1,6 @@
 import { MessageCircle, Trash2, TrendingDown } from 'lucide-react'
 import { useLang } from '../lib/i18n'
-import { OUTCOMES, store, useStore, type Scan } from '../lib/store'
+import { OUTCOMES, noteIn, store, useStore, type Scan } from '../lib/store'
 import { DISEASES } from '../data/diseases'
 
 export default function History() {
@@ -42,7 +42,7 @@ export default function History() {
                   {c.reply ? (
                     <div className="pop mt-1 rounded-xl bg-paddy-50 p-3 text-sm">
                       <p className="flex items-center gap-1.5 font-semibold text-paddy-900"><MessageCircle size={16} />{tx('কর্মকর্তা:', 'Officer:')} {lang === 'bn' ? ({ 'Leaf blast': 'ব্লাস্ট রোগ', 'Brown spot': 'বাদামি দাগ রোগ', 'Leaf smut': 'পাতার স্মাট', 'Sheath blight': 'খোলপোড়া রোগ', Tungro: 'টুংরো রোগ', Healthy: 'সুস্থ', 'Field visit needed': 'জমি দেখা দরকার' } as Record<string, string>)[c.reply.label] ?? c.reply.label : c.reply.label}</p>
-                      <p className="bn mt-1">{c.reply.text}</p>
+                      <p className="mt-1">{noteIn(c.reply.text, lang)}</p>
                     </div>
                   ) : <p className="text-sm text-amber-700 mt-1">{tx('উত্তরের অপেক্ষায়…', 'Waiting for a reply…')}</p>}
                 </div>
