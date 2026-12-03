@@ -1,0 +1,78 @@
+import { useState } from 'react'
+
+// SIMULATED numbers for the Round 1 mockup. Real counts come only from consented, anonymised pilot data.
+const DATA: Record<string, { district: string; blast: number; blight: number; brown: number }[]> = {
+  'Aman 2026': [
+    { district: 'Mymensingh', blast: 42, blight: 61, brown: 25 },
+    { district: 'Rangpur', blast: 18, blight: 47, brown: 30 },
+    { district: 'Sylhet', blast: 55, blight: 22, brown: 14 },
+    { district: 'Barishal', blast: 12, blight: 58, brown: 19 },
+    { district: 'Rajshahi', blast: 27, blight: 16, brown: 33 },
+  ],
+  'Boro 2027 (forecast view)': [
+    { district: 'Mymensingh', blast: 60, blight: 20, brown: 22 },
+    { district: 'Rangpur', blast: 35, blight: 14, brown: 28 },
+    { district: 'Sylhet', blast: 48, blight: 12, brown: 10 },
+    { district: 'Barishal', blast: 15, blight: 25, brown: 12 },
+    { district: 'Rajshahi', blast: 30, blight: 10, brown: 26 },
+  ],
+}
+const SERIES = [
+  { k: 'blast', name: 'Leaf blast', c: 'bg-amber-700' },
+  { k: 'blight', name: 'Bacterial leaf blight', c: 'bg-yellow-500' },
+  { k: 'brown', name: 'Brown spot', c: 'bg-paddy-500' },
+] as const
+
+export default function Trends() {
+  const [season, setSeason] = useState(Object.keys(DATA)[0])
+  const rows = DATA[season]
+  const max = Math.max(...rows.map((r) => r.blast + r.blight + r.brown))
+
+  return (
+    <div className="max-w-6xl mx-auto px-4 py-8">
+      <p className="text-sm font-medium text-paddy-700 uppercase tracking-wide">Disease trend dashboard · data product</p>
+      <h1 className="text-3xl font-bold mt-1 text-paddy-900">Where is disease rising this week?</h1>
+      <p className="mt-2 text-stone-600 max-w-3xl">
+        Anonymised, district-level counts of screened cases for DAE, BRRI, NGOs and crop insurers. A district is shown
+        only when it has at least 10 cases, so no single farmer can be identified.
+      </p>
+      <p className="mt-3 inline-block text-xs rounded-full bg-straw/60 px-3 py-1 text-paddy-900">Simulated data for the prototype</p>
+
+      <div className="mt-6 flex flex-wrap gap-2">
+        {Object.keys(DATA).map((s) => (
+          <button key={s} onClick={() => setSeason(s)}
+            className={`rounded-full px-4 py-1.5 text-sm border ${s === season ? 'bg-paddy-700 text-white border-paddy-700' : 'bg-white border-stone-300'}`}>{s}</button>
+        ))}
+      </div>
+
+      <div className="mt-6 rounded-2xl bg-white border border-stone-200 p-6">
+        <div className="flex flex-wrap gap-4 text-sm mb-5">
+          {SERIES.map((s) => <span key={s.k} className="flex items-center gap-2"><span className={`size-3 rounded ${s.c}`} />{s.name}</span>)}
+        </div>
+        <div className="space-y-4">
+          {rows.map((r) => (
+            <div key={r.district} className="grid grid-cols-[110px_1fr_48px] items-center gap-3 text-sm">
+              <span className="font-medium">{r.district}</span>
+              <div className="flex h-6 rounded overflow-hidden bg-stone-100">
+                {SERIES.map((s) => (
+                  <div key={s.k} className={s.c} style={{ width: `${(r[s.k] / max) * 100}%` }} title={`${s.name}: ${r[s.k]}`} />
+                ))}
+              </div>
+              <span className="text-right tabular-nums">{r.blast + r.blight + r.brown}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-6 grid md:grid-cols-3 gap-4 text-sm">
+        {[
+          ['Alert rule (planned)', 'Flag a district when weekly blast cases double versus its 4-week average, then notify the upazila officer.'],
+          ['Who pays', 'Institutional subscription for NGOs, agri-insurers and research partners; free for DAE during the pilot.'],
+          ['Privacy', 'No names, phone numbers or GPS points. Upazila is the smallest unit. Farmers opt in per case.'],
+        ].map(([h, p]) => (
+          <div key={h} className="rounded-2xl bg-paddy-50 p-5"><p className="font-semibold">{h}</p><p className="mt-1 text-stone-600">{p}</p></div>
+        ))}
+      </div>
+    </div>
+  )
+}
