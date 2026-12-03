@@ -1,5 +1,6 @@
+import { useLang } from '../lib/i18n'
 const CANVAS: [string, string[]][] = [
-  ['Problem', ['Late or wrong diagnosis of rice leaf disease', 'About 1 field officer per 1,000+ farm households', 'Dealer advice pushes unneeded chemicals', 'Existing apps never say "I don\'t know"']],
+  ['Problem', ['Late or wrong diagnosis of rice leaf disease', 'About 1 field officer per 1,300 farm households', 'Dealer advice pushes unneeded chemicals', 'Existing apps never say "I don\'t know"']],
   ['Customer segments', ['Users: smallholder rice farmers (free)', 'Payers: DAE / NGO extension programmes, cooperatives, agri-insurers', 'Early adopters: young farmers, UDC entrepreneurs, NGO field staff']],
   ['Unique value proposition', ['Bangla rice-leaf screening that rejects bad photos, gives a calibrated answer and hands uncertain cases to a human expert']],
   ['Solution', ['Photo quality and rice-leaf checks', 'On-device model with 3 honest answer states', 'Officer console and 16123 hand-off', 'Anonymised district trend dashboard']],
@@ -18,10 +19,11 @@ const PRICING = [
 ]
 
 export default function Business() {
+  const { tx } = useLang()
   return (
     <div className="max-w-6xl mx-auto px-4 py-8">
-      <p className="text-sm font-medium text-paddy-700 uppercase tracking-wide">Business model · free for farmers, paid by institutions</p>
-      <h1 className="text-3xl font-bold mt-1 text-paddy-900">Lean Canvas</h1>
+      <p className="text-sm font-medium text-paddy-700 uppercase tracking-wide">{tx('বিজনেস মডেল · কৃষকের জন্য ফ্রি, প্রতিষ্ঠান দেয় টাকা', 'Business model · free for farmers, paid by institutions')}</p>
+      <h1 className="text-3xl font-bold mt-1 text-paddy-900">{tx('লিন ক্যানভাস', 'Lean Canvas')}</h1>
       <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {CANVAS.map(([h, items]) => (
           <div key={h} className={`rounded-2xl border p-5 ${h === 'Unique value proposition' ? 'bg-paddy-900 text-white border-paddy-900' : 'bg-white border-stone-200'}`}>
@@ -31,7 +33,7 @@ export default function Business() {
         ))}
       </div>
 
-      <h2 className="mt-14 text-2xl font-bold text-paddy-900">Pricing (hypotheses to test in the pilot)</h2>
+      <h2 className="mt-14 text-2xl font-bold text-paddy-900">{tx('মূল্য (পাইলটে যাচাই করা হবে)', 'Pricing (hypotheses to test in the pilot)')}</h2>
       <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {PRICING.map((p) => (
           <div key={p.h} className="rounded-2xl bg-white border border-stone-200 p-5 flex flex-col">
@@ -45,7 +47,7 @@ export default function Business() {
 
       <div className="mt-14 grid lg:grid-cols-2 gap-8">
         <div>
-          <h2 className="text-2xl font-bold text-paddy-900">Unit economics (estimates)</h2>
+          <h2 className="text-2xl font-bold text-paddy-900">{tx('ইউনিট ইকোনমিক্স (অনুমান)', 'Unit economics (estimates)')}</h2>
           <table className="mt-4 w-full text-sm bg-white rounded-2xl border border-stone-200 overflow-hidden">
             <tbody className="divide-y divide-stone-200">
               {[
@@ -60,7 +62,7 @@ export default function Business() {
           <p className="mt-2 text-xs text-stone-500">All figures are planning estimates, to be replaced with pilot data. No revenue is claimed yet.</p>
         </div>
         <div>
-          <h2 className="text-2xl font-bold text-paddy-900">Path to scale</h2>
+          <h2 className="text-2xl font-bold text-paddy-900">{tx('বড় হওয়ার পথ', 'Path to scale')}</h2>
           <ol className="mt-4 space-y-3 text-sm">
             {[
               ['0-3 months', 'Grant-funded pilot in 2 upazilas with DAE officers; 10-20 farmer usability tests; 2-3 expert reviews.'],
@@ -73,14 +75,14 @@ export default function Business() {
         </div>
       </div>
 
-      <h2 className="mt-14 text-2xl font-bold text-paddy-900">Existing alternatives</h2>
+      <h2 className="mt-14 text-2xl font-bold text-paddy-900">{tx('বর্তমান বিকল্প', 'Existing alternatives')}</h2>
       <div className="mt-4 overflow-x-auto">
         <table className="w-full text-sm bg-white rounded-2xl border border-stone-200">
           <thead className="bg-paddy-50 text-left"><tr><th className="p-3">Alternative</th><th className="p-3">What it does</th><th className="p-3">Gap we fill</th></tr></thead>
           <tbody className="divide-y divide-stone-200">
             {[
               ['Plantix', 'Global AI crop doctor app', 'Not Bangla-first for rice; always answers; can show product suggestions'],
-              ['IRRI Rice Doctor', 'Manual question-based diagnosis key', 'No photo AI; English-heavy; no local hand-off'],
+              ['BRRI Rice Solution · IRRI Rice Doctor', 'Question-based advisory guides', 'No photo screening with abstention; no officer hand-off'],
               ['Krishi Call Centre 16123', 'Human phone helpline', 'Cannot see the leaf; we send a ready case summary'],
               ['Local input dealer', 'Advice at the shop counter', 'Conflict of interest; we route to neutral officers'],
             ].map((r) => <tr key={r[0]}>{r.map((c, i) => <td key={i} className={`p-3 ${i === 0 ? 'font-medium' : 'text-stone-600'}`}>{c}</td>)}</tr>)}
@@ -88,7 +90,7 @@ export default function Business() {
         </table>
       </div>
 
-      <h2 className="mt-14 text-2xl font-bold text-paddy-900">UN SDG alignment</h2>
+      <h2 className="mt-14 text-2xl font-bold text-paddy-900">{tx('জাতিসংঘ SDG লক্ষ্য', 'UN SDG alignment')}</h2>
       <div className="mt-4 grid md:grid-cols-2 gap-4 text-sm">
         <div className="rounded-2xl bg-white border border-stone-200 p-5">
           <p className="font-semibold">Target 2.3: double the productivity and incomes of small-scale food producers</p>

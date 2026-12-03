@@ -11,20 +11,20 @@ AETHERMIND 2026 National Innovation Challenge (BRAC University Computer Club) ·
 | Pitch deck (PDF) | _add the Google Drive link here_ |
 | Video pitch | _add the YouTube link here_ |
 
-> **Round 1 status.** This repository holds only the static frontend prototype and documentation, as required by rulebook sections 3.2 and 5.3. Every result, case and number in the prototype is sample data. The AI model, backend and database are built from **11 December 2026, 12:00 PM** onwards.
+> **Round 1 status.** This repository holds only the static frontend prototype and documentation, as required by rulebook sections 3.2 and 5.3. Every result, case, forecast and number in the prototype is scripted sample data. The AI model, backend and database are built from **11 December 2026, 12:00 PM** onwards.
 
 ---
 
 ## 1. Problem
 
-Rice is grown on most of Bangladesh's cropland and produced about 41 million tonnes in FY2023-24 (BBS, reported by The Daily Star). Leaf diseases such as blast and bacterial leaf blight usually cost a small share of national output, but BRRI reports losses of **up to 80% in fields hit by local blast outbreaks** (TBS News).
+Rice covers about three quarters of Bangladesh's cropped land and the country produces over 40 million tonnes a year (BBS). When leaf disease strikes, timing decides the harvest: in the 2023 Boro blast outbreak, BRRI found **up to 80% yield loss in affected fields** (TBS News).
 
 A farmer who sees spots needs an answer within days. In practice:
 
-- There is roughly **one field officer for over 1,000 farm households**. This is our estimate from DAE staff counts and the BBS agricultural census.
-- The Krishi Call Centre (16123) took about **92,000 calls in a year** (BSS, July 2025 to June 2026), but the agent on the phone cannot see the leaf.
-- The nearest advice is often the input dealer, who also sells the chemical.
-- Existing photo apps always return an answer, even for a banana leaf or a blurry photo. One confident wrong answer is enough to lose a farmer's trust.
+- There are about **16.8 million farm households** (Agriculture Census 2019) and about **13,000 field officers (SAAOs)**, one per block. That is roughly **one officer per 1,300 households** (our arithmetic).
+- The Krishi Call Centre 16123 took **92,094 calls in a year** (BSS, July 2025 to June 2026), well under one call per 100 farm households, and the agent on the phone cannot see the leaf.
+- The nearest advice is often the input dealer, who also sells the chemical. Bangladesh used **40,832 t of pesticide in 2024**, up from 38,648 t in 2023 (BCPA data, The Daily Star).
+- Photo apps such as Plantix (10M+ installs) always return an answer, even for a banana leaf or a blurry photo. One confident wrong answer is enough to lose a farmer's trust.
 
 **Root cause:** farmers cannot get a fast diagnosis they can trust, and no tool admits when it does not know.
 
@@ -32,28 +32,36 @@ A farmer who sees spots needs an answer within days. In practice:
 
 AgroLeaf AI is a Bangla-first web app (PWA) for low-end phones.
 
-1. **Capture guide:** tells the farmer, in Bangla, how to take a usable photo.
-2. **Input checks:** file type, light, blur, and a rice / not-rice gate. Bad input is rejected *before* any diagnosis.
-3. **On-device model:** classifies 6 rice leaf conditions in the browser. It needs no server and works on weak networks.
-4. **Trust layer:** calibrated confidence and conformal prediction decide one of **three honest answers**:
-   - **Confident:** the condition, simple next steps and Bangla voice.
-   - **Top-2:** two possible conditions and a tip to retake the photo.
-   - **I am not sure:** call Krishi Call Centre **16123**, or send the case to an agriculture officer with consent.
-5. **Officer console:** officers answer escalated cases. Each confirmed answer becomes reviewed training data.
-6. **District trend dashboard:** anonymised, district-level disease counts for DAE, BRRI, NGOs and insurers.
+1. **Capture guide** in Bangla: one leaf, daylight, steady hand.
+2. **Input checks** for file type, light, blur, and a rice / not-rice gate. Bad input is rejected *before* any diagnosis.
+3. **On-device model** that screens 6 rice leaf conditions (blast, brown spot, leaf smut, sheath blight, tungro, healthy) in the browser. It needs no server and works on weak networks.
+4. **Trust layer:** calibrated confidence plus conformal prediction decide one of **three honest answers**:
+   - **Confident:** the condition, severity, a 7-day action plan, a "why" heatmap and Bangla voice.
+   - **Top-2:** both conditions, **two symptom questions** that separate them, and a retake tip.
+   - **I am not sure:** a ready-to-read case summary for **Krishi Call Centre 16123**, or the case goes to an agriculture officer with consent.
+5. **Officer console:** officers answer escalated cases in Bangla. The farmer sees the reply in the app, and every confirmed answer becomes reviewed training data.
+6. **Weather risk:** a forecast-based blast risk alert per division.
+7. **District trend dashboard:** anonymised disease counts for DAE, BRRI, NGOs and insurers.
 
 The app **never names pesticides or doses**. It gives next actions and sends farmers to neutral experts.
 
 ## 3. Target users and market
 
-| Segment | Role | Evidence / size |
+| Segment | Role | Evidence |
 |---|---|---|
-| Smallholder rice farmers | Users (free) | 16.5-16.9 million farm households (BBS Agriculture Census 2019; sources differ) |
-| DAE field officers, NGO field staff | Users and payers (licence) | Over 14,000 field-level officers, one per block (published DAE staff figures) |
-| Union Digital Centre entrepreneurs | Assisted channel for farmers without smartphones | Over 8,000 centres (a2i) |
-| Agri-insurers, NGOs, researchers | Payers (trend data) | Need early outbreak signals by district |
+| Smallholder rice farmers and their families | Users (free) | 16.8 M farm households; 69% of rural households own a smartphone (BBS ICT survey, Jul-Sep 2025) |
+| DAE field officers, NGO field staff | Users and payers (licence) | About 13,000 SAAOs; NGOs such as BRAC already run farmer advisory |
+| Union Digital Centre entrepreneurs | Assisted channel for farmers without a smartphone | 8,000+ UDCs (a2i); 9,500+ digital centres (UNDP) |
+| Agri-insurers, NGOs, researchers | Payers (trend data) | Need early, district-level outbreak signals |
 
-Existing alternatives are Plantix (global, not Bangla-first for rice, always answers), IRRI Rice Doctor (manual key, no photo AI), 16123 (cannot see the leaf) and input dealers (conflict of interest).
+| Existing alternative | Gap AgroLeaf AI fills |
+|---|---|
+| Plantix (global AI crop doctor) | Not Bangla-first for rice; always answers |
+| BRRI "Rice Solution" app, IRRI Rice Doctor | Question-based guides; no photo screening with abstention |
+| Krishi Call Centre 16123 | Cannot see the leaf; we send a case summary |
+| Local input dealer | Conflict of interest; we route to neutral officers |
+
+Sources and exact figures: [`docs/SOURCES.md`](docs/SOURCES.md).
 
 ## 4. Business model
 
@@ -62,7 +70,7 @@ The app is **free for farmers and paid for by institutions**. Full Lean Canvas: 
 | Stream | Price (hypothesis, to test in the pilot) |
 |---|---|
 | Extension licence (DAE projects, NGOs): officer console, SMS replies, upazila dashboard | BDT 60,000 / upazila / year |
-| Pro tier for cooperatives and agronomists | BDT 299 / month |
+| Pro tier for cooperatives and agronomists (field-row scan, batch history, export) | BDT 299 / month |
 | Trend data partner (insurers, research) | BDT 25,000 / month |
 | Grants and CSR | Fund the first 90-day pilot (about BDT 80,000 estimated) |
 
@@ -86,8 +94,8 @@ flowchart LR
   N -- no --> R0[Rejected: not a rice leaf]
   N -- yes --> C[Calibration + conformal set]
   C --> D{3-state decision}
-  D -- confident --> R1[Condition, next steps, voice]
-  D -- top-2 --> R2[Two options + retake]
+  D -- confident --> R1[Condition, 7-day plan, voice]
+  D -- top-2 --> R2[Two options + symptom questions]
   D -- not sure --> R3[16123 or officer]
   R3 -. consent .-> API[FastAPI]
   API --> DB[(PostgreSQL)]
@@ -99,16 +107,21 @@ Details: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Day-by-day build plan: 
 
 ## 7. Round 1 prototype
 
-The prototype is frontend only and uses React, TypeScript, Vite and Tailwind CSS.
+The prototype is frontend only (React, TypeScript, Vite, Tailwind CSS), with a Bangla / English switch on every screen. It works like the real app, but results are scripted.
 
-| Screen | Route | What it shows |
+| Screen | Route | What to try |
 |---|---|---|
-| Overview | `#/home` | Problem, solution, users |
-| Farmer app | `#/app` | Core user flow in Bangla / English: capture guide, checks, all 5 outcomes |
-| Officer console | `#/officer` | Escalated cases and Bangla replies |
-| Disease trends | `#/trends` | District dashboard (simulated data) |
-| Business model | `#/business` | Lean Canvas, pricing, unit economics, alternatives, SDG |
-| How it works | `#/about` | Architecture and 10-day build plan |
+| Home | `#/home` | Crop picker, the three answer types, judges' 60-second tour |
+| Scan | `#/scan` | Camera or gallery upload, or 8 sample photos; quality meters; step-by-step check animation |
+| Result | `#/result` | Confident / top-2 / not sure / not rice / blurry; heatmap, voice, share, 7-day plan, symptom questions, consent and send to officer |
+| History | `#/history` | Past scans, officer replies, 7-day comparison, delete all |
+| Weather risk | `#/weather` | Blast risk by division (simulated forecast) |
+| Officer console | `#/officer` | Reply to a case; the reply appears on the farmer's Home and History |
+| Trends | `#/trends` | District dashboard (simulated data) |
+| Business | `#/business` | Lean Canvas, pricing, unit economics, alternatives, SDG |
+| How it works | `#/about` | Problem numbers, architecture, technology, 10-day plan |
+
+**For an uploaded photo**, the prototype asks which answer type to show, because there is no model yet. Uploaded photos stay in the browser and are never sent anywhere.
 
 Run it locally (Node 20.19+ or 22):
 
@@ -118,7 +131,7 @@ npm install
 npm run dev
 ```
 
-Production build: `npm run build` (output goes to `web/dist`). To deploy on Vercel, set the Root Directory to `web`.
+Production build: `npm run build` (output in `web/dist`). Vercel: Root Directory `web`.
 
 ## 8. Rules compliance
 
@@ -132,17 +145,19 @@ See [`docs/COMPLIANCE.md`](docs/COMPLIANCE.md). In short: the repository was cre
 | Md. Masum Akondha | [@masumcit44](https://github.com/masumcit44) | AI / ML |
 | _add member_ | | |
 
-## 10. AI tools, APIs and open-source used
+## 10. AI tools, APIs, data and open-source used
 
 Rulebook section 7.2 requires this list. We keep it up to date.
 
-| Tool | Used for |
+| Item | Used for |
 |---|---|
 | Claude Code (Anthropic) | Help with writing frontend code and documentation |
 | React, Vite, TypeScript, Tailwind CSS, lucide-react | Frontend (MIT / ISC licences) |
-| Google Fonts: Hind Siliguri, Inter | Bangla and Latin typefaces (OFL) |
+| Google Fonts: Hind Siliguri, Inter, Fraunces | Typefaces (OFL) |
+| Web Speech API (browser built-in) | "Listen" button reads the result aloud |
+| Sample photos: RiceLeafDiseaseBD v3 (CC BY 4.0), BanglaRiceLeaf (CC0), Wikimedia Commons (CC BY-SA 4.0) | Demo inputs only; credits in [`web/public/samples/CREDITS.md`](web/public/samples/CREDITS.md) |
 
-The leaf images in the prototype are simple hand-coded SVG drawings, not photos and not AI-generated. The planned dataset, pretrained weights (if any) and APIs will be added here when the build starts.
+No image or video in this repository is AI-generated. The training data, model and any outside APIs will be added here when the build starts.
 
 ## Licence
 

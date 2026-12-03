@@ -1,73 +1,107 @@
-import { useEffect, useState } from 'react'
-import { Leaf, Menu, X } from 'lucide-react'
+import { useEffect, useState, type ReactNode } from 'react'
+import { BarChart3, Briefcase, CloudSun, History as HistoryIcon, Home as HomeIcon, Info, Leaf, Menu, ScanLine, ShieldCheck, X } from 'lucide-react'
+import { LangProvider, useLang, type Txt } from './lib/i18n'
 import Home from './pages/Home'
-import Farmer from './pages/Farmer'
+import Scan from './pages/Scan'
+import Result from './pages/Result'
+import History from './pages/History'
+import Weather from './pages/Weather'
 import Officer from './pages/Officer'
 import Trends from './pages/Trends'
 import Business from './pages/Business'
 import About from './pages/About'
 
-const ROUTES = {
-  home: { label: 'Overview', el: <Home /> },
-  app: { label: 'Farmer app', el: <Farmer /> },
-  officer: { label: 'Officer console', el: <Officer /> },
-  trends: { label: 'Disease trends', el: <Trends /> },
-  business: { label: 'Business model', el: <Business /> },
-  about: { label: 'How it works', el: <About /> },
-} as const
-type RouteKey = keyof typeof ROUTES
-
-function readRoute(): RouteKey {
-  const key = window.location.hash.replace('#/', '') as RouteKey
-  return key in ROUTES ? key : 'home'
+const tx = (bn: string, en: string): Txt => ({ bn, en })
+const ROUTES: Record<string, { label: Txt; icon: ReactNode; el: () => ReactNode; nav?: 'farmer' | 'partner' }> = {
+  home: { label: tx('হোম', 'Home'), icon: <HomeIcon size={18} />, el: () => <Home />, nav: 'farmer' },
+  scan: { label: tx('স্ক্যান', 'Scan'), icon: <ScanLine size={18} />, el: () => <Scan />, nav: 'farmer' },
+  result: { label: tx('ফলাফল', 'Result'), icon: <ScanLine size={18} />, el: () => <Result /> },
+  history: { label: tx('ইতিহাস', 'History'), icon: <HistoryIcon size={18} />, el: () => <History />, nav: 'farmer' },
+  weather: { label: tx('আবহাওয়া ঝুঁকি', 'Weather risk'), icon: <CloudSun size={18} />, el: () => <Weather />, nav: 'farmer' },
+  officer: { label: tx('কর্মকর্তা', 'Officer'), icon: <ShieldCheck size={18} />, el: () => <Officer />, nav: 'partner' },
+  trends: { label: tx('রোগের ম্যাপ', 'Trends'), icon: <BarChart3 size={18} />, el: () => <Trends />, nav: 'partner' },
+  business: { label: tx('বিজনেস মডেল', 'Business'), icon: <Briefcase size={18} />, el: () => <Business />, nav: 'partner' },
+  about: { label: tx('কিভাবে কাজ করে', 'How it works'), icon: <Info size={18} />, el: () => <About />, nav: 'partner' },
 }
 
-export default function App() {
-  const [route, setRoute] = useState<RouteKey>(readRoute)
-  const [open, setOpen] = useState(false)
+function readRoute() {
+  const k = window.location.hash.replace(/^#\/?/, '').split('?')[0]
+  return k in ROUTES ? k : 'home'
+}
+
+function Shell() {
+  const { lang, setLang, t, tx: x } = useLang()
+  const [route, setRoute] = useState(readRoute)
+  const [hash, setHash] = useState(window.location.hash)
+  const [menu, setMenu] = useState(false)
 
   useEffect(() => {
-    const onHash = () => { setRoute(readRoute()); setOpen(false); window.scrollTo(0, 0) }
-    window.addEventListener('hashchange', onHash)
-    return () => window.removeEventListener('hashchange', onHash)
+    const on = () => { setRoute(readRoute()); setHash(window.location.hash); setMenu(false); window.scrollTo(0, 0) }
+    window.addEventListener('hashchange', on)
+    return () => window.removeEventListener('hashchange', on)
   }, [])
 
+  const keys = Object.keys(ROUTES)
+  const active = route === 'result' ? 'scan' : route
+  const link = (k: string, cls = '') => (
+    <a key={k} href={`#/${k}`} className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm whitespace-nowrap ${active === k ? 'bg-paddy-900 text-white' : 'text-stone-700 hover:bg-paddy-100'} ${cls}`}>
+      {ROUTES[k].icon}{t(ROUTES[k].label)}
+    </a>
+  )
+
   return (
-    <div className="min-h-screen flex flex-col">
-      <div className="bg-straw/90 text-paddy-900 text-xs sm:text-sm text-center px-3 py-1.5">
-        Round 1 static prototype · all results and numbers shown are <b>sample data</b>, not a live AI model
+    <div className={`min-h-screen flex flex-col overflow-x-hidden ${lang === 'bn' ? 'bn' : ''}`}>
+      <div className="bg-paddy-900 text-paddy-100 text-[12px] sm:text-xs text-center px-3 py-1.5">
+        {x('Round 1 স্ট্যাটিক প্রোটোটাইপ · সব ফলাফল নমুনা ডেটা, আসল AI মডেল নয় (মডেল তৈরি হবে ১১-২০ ডিসেম্বর)', 'Round 1 static prototype · all results are sample data, not a live AI model (model is built 11-20 Dec)')}
       </div>
-      <header className="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-stone-200">
-        <nav className="max-w-6xl mx-auto flex items-center justify-between px-4 h-14">
-          <a href="#/home" className="flex items-center gap-2 font-semibold text-paddy-900">
-            <span className="grid place-items-center size-8 rounded-lg bg-paddy-900 text-green-300"><Leaf size={18} /></span>
-            AgroLeaf AI
+      <header className="sticky top-0 z-30 bg-cream/90 backdrop-blur border-b border-stone-200">
+        <div className="max-w-6xl mx-auto px-4 h-16 flex items-center gap-3">
+          <a href="#/home" className="flex items-center gap-2 shrink-0">
+            <span className="grid place-items-center size-9 rounded-xl bg-paddy-900 text-straw"><Leaf size={20} /></span>
+            <span className="leading-tight"><b className="text-paddy-900 font-display">AgroLeaf AI</b><br /><span className="text-[11px] text-stone-500">{x('ধানপাতার রোগ, সহজ বাংলায়', 'Rice leaf help, in Bangla')}</span></span>
           </a>
-          <div className="hidden md:flex gap-1">
-            {(Object.keys(ROUTES) as RouteKey[]).map((k) => (
-              <a key={k} href={`#/${k}`}
-                className={`px-3 py-1.5 rounded-md text-sm ${route === k ? 'bg-paddy-100 text-paddy-900 font-medium' : 'text-stone-600 hover:bg-stone-100'}`}>
-                {ROUTES[k].label}
-              </a>
-            ))}
+          <nav className="hidden lg:flex items-center gap-1 ml-4">
+            {keys.filter((k) => ROUTES[k].nav === 'farmer').map((k) => link(k))}
+          </nav>
+          <nav className="hidden xl:flex items-center gap-1 border-l border-stone-300 pl-2">
+            {keys.filter((k) => ROUTES[k].nav === 'partner').map((k) => link(k))}
+          </nav>
+          <div className="ml-auto flex items-center gap-2">
+            <div role="group" aria-label="Language" className="flex rounded-full border border-stone-300 bg-white p-0.5 text-sm">
+              {(['bn', 'en'] as const).map((l) => (
+                <button key={l} onClick={() => setLang(l)} aria-pressed={lang === l}
+                  className={`px-3 py-1 rounded-full ${lang === l ? 'bg-paddy-700 text-white' : 'text-stone-600'}`}>{l === 'bn' ? 'বাংলা' : 'EN'}</button>
+              ))}
+            </div>
+            <button className="xl:hidden p-2 rounded-lg hover:bg-paddy-100" aria-label="Menu" onClick={() => setMenu(!menu)}>{menu ? <X /> : <Menu />}</button>
           </div>
-          <button className="md:hidden p-2" aria-label="Menu" onClick={() => setOpen(!open)}>
-            {open ? <X /> : <Menu />}
-          </button>
-        </nav>
-        {open && (
-          <div className="md:hidden border-t border-stone-200 bg-white px-4 py-2 flex flex-col">
-            {(Object.keys(ROUTES) as RouteKey[]).map((k) => (
-              <a key={k} href={`#/${k}`} className={`py-2 ${route === k ? 'font-semibold text-paddy-700' : ''}`}>{ROUTES[k].label}</a>
-            ))}
+        </div>
+        {menu && (
+          <div className="xl:hidden border-t border-stone-200 bg-cream px-4 py-3 grid grid-cols-2 sm:grid-cols-4 gap-1">
+            {keys.filter((k) => ROUTES[k].nav).map((k) => link(k))}
           </div>
         )}
       </header>
-      <main className="flex-1">{ROUTES[route].el}</main>
-      <footer className="border-t border-stone-200 text-xs text-stone-500 py-6 text-center px-4">
-        AgroLeaf AI · AETHERMIND 2026 (BRAC University Computer Club) · Agro / Agritech · SDG 2.3 & 2.4 · MIT licence
-        <br />No pesticide names or doses are ever shown. For urgent help call Krishi Call Centre <b>16123</b>.
+
+      <main key={hash} className="flex-1 pb-24 lg:pb-0">{ROUTES[route].el()}</main>
+
+      <footer className="border-t border-stone-200 bg-white/60 text-xs text-stone-500 py-6 px-4 text-center pb-28 lg:pb-6">
+        <p className="max-w-3xl mx-auto">{x('এটি প্রাথমিক স্ক্রিনিং, চূড়ান্ত রোগ নির্ণয় নয়। আমরা কখনো কীটনাশকের নাম বা মাত্রা বলি না। জরুরি প্রয়োজনে কৃষি কল সেন্টার ১৬১২৩।', 'This is a first screening, not a final diagnosis. We never name pesticides or doses. For urgent help call Krishi Call Centre 16123.')}</p>
+        <p className="mt-2">AgroLeaf AI · AETHERMIND 2026 · Agro / Agritech · SDG 2.3 · MIT · <a className="underline" href="https://github.com/jahidhasan75/AgroLeaf-AI">GitHub</a></p>
       </footer>
+
+      {/* Mobile bottom bar */}
+      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-stone-200 grid grid-cols-5 text-[11px]">
+        {['home', 'history', 'scan', 'weather', 'officer'].map((k) => k === 'scan' ? (
+          <a key={k} href="#/scan" className="-mt-6 mx-auto grid place-items-center size-16 rounded-full bg-paddy-700 text-white shadow-lg shadow-paddy-700/40 ring-4 ring-white" aria-label={t(ROUTES.scan.label)}><ScanLine size={28} /></a>
+        ) : (
+          <a key={k} href={`#/${k}`} className={`flex flex-col items-center gap-0.5 py-2 ${active === k ? 'text-paddy-700 font-semibold' : 'text-stone-500'}`}>{ROUTES[k].icon}{t(ROUTES[k].label).split(' ')[0]}</a>
+        ))}
+      </nav>
     </div>
   )
+}
+
+export default function App() {
+  return <LangProvider><Shell /></LangProvider>
 }

@@ -3,19 +3,27 @@
 @theme {
   --font-sans: "Inter", "Hind Siliguri", system-ui, sans-serif;
   --font-bn: "Hind Siliguri", "Inter", system-ui, sans-serif;
+  --font-display: "Fraunces", "Hind Siliguri", Georgia, serif;
   --color-paddy-50: #f2f8ee;
   --color-paddy-100: #e1efd8;
+  --color-paddy-200: #c6e0b5;
   --color-paddy-500: #4d8b31;
-  --color-paddy-700: #2f5d1e;
-  --color-paddy-900: #183317;
-  --color-soil: #8a5a2b;
+  --color-paddy-700: #2f6a1f;
+  --color-paddy-900: #163a16;
+  --color-cream: #faf7ef;
   --color-straw: #e9c46a;
+  --color-soil: #8a5a2b;
 }
 
 html { scroll-behavior: smooth; }
-body { @apply bg-stone-50 text-stone-900 antialiased; }
+body { @apply bg-cream text-stone-900 antialiased; }
 .bn { font-family: var(--font-bn); }
+.font-display { font-family: var(--font-display); }
 
-@keyframes scanline { 0% { top: 8%; } 100% { top: 88%; } }
-.scanline { animation: scanline 1.4s ease-in-out infinite alternate; }
-@media (prefers-reduced-motion: reduce) { .scanline { animation: none; } }
+@keyframes scan { 0% { top: 4%; } 100% { top: 94%; } }
+.scanline { animation: scan 1.6s ease-in-out infinite alternate; }
+@keyframes pop { 0% { transform: scale(.96); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+.pop { animation: pop .35s ease-out both; }
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgb(47 106 31 / .45); } 100% { box-shadow: 0 0 0 18px rgb(47 106 31 / 0); } }
+.pulse { animation: pulse-ring 1.8s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) { .scanline, .pop, .pulse { animation: none; } }

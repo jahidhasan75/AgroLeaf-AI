@@ -1,96 +1,154 @@
-import { ArrowRight, Ban, BrainCircuit, Phone, ShieldCheck, Smartphone, Users } from 'lucide-react'
-import LeafArt from '../components/LeafArt'
+import { ArrowRight, Bell, Camera, CheckCircle2, CloudRain, HelpCircle, ListChecks, Phone, ShieldCheck, Sparkles, Volume2, WifiOff } from 'lucide-react'
+import { useLang } from '../lib/i18n'
+import { useStore } from '../lib/store'
 
-const FACTS = [
-  { n: '~41 Mt', l: 'rice produced in FY2023-24', s: 'BBS, via The Daily Star' },
-  { n: 'up to 80%', l: 'field loss in local blast outbreaks', s: 'BRRI, via TBS News' },
-  { n: '~1 : 1,200', l: 'field officers to farm households (our estimate)', s: 'DAE staff counts + BBS census' },
-  { n: '92,094', l: 'calls to Krishi Call Centre 16123 in one year', s: 'BSS, Jul 2025 - Jun 2026' },
-]
-
-const PILLARS = [
-  { icon: <Ban />, h: 'Rejects bad input', p: 'Non-rice, blurry or dark photos are stopped before any diagnosis, with a Bangla tip to retake.' },
-  { icon: <BrainCircuit />, h: 'Calibrated answer', p: 'Six rice leaf conditions with calibrated confidence: one answer, two options, or "I am not sure".' },
-  { icon: <Phone />, h: 'Routes to humans', p: 'Uncertain cases go to an agriculture officer or 16123 with a ready case summary, never to a guess.' },
-  { icon: <Smartphone />, h: 'Built for the field', p: 'Bangla text and voice, big buttons, on-device model so it works on low-end phones and weak networks.' },
+const CROPS = [
+  { bn: 'ধান', en: 'Rice', on: true }, { bn: 'আলু', en: 'Potato' }, { bn: 'পাট', en: 'Jute' }, { bn: 'বেগুন', en: 'Brinjal' }, { bn: 'টমেটো', en: 'Tomato' },
 ]
 
 export default function Home() {
+  const { tx, num } = useLang()
+  const { cases } = useStore()
+  const replied = cases.find((c) => c.reply)
+
   return (
     <div>
-      <section className="bg-gradient-to-b from-paddy-900 to-paddy-700 text-white">
-        <div className="max-w-6xl mx-auto px-4 py-16 grid md:grid-cols-2 gap-10 items-center">
+      {/* HERO */}
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,#e1efd8,transparent_60%)]" />
+        <div className="relative max-w-6xl mx-auto px-4 pt-10 pb-14 grid lg:grid-cols-[1.1fr_1fr] gap-10 items-center">
           <div>
-            <p className="text-green-300 text-sm font-medium tracking-wide uppercase">AETHERMIND 2026 · Agro / Agritech · SDG 2.3</p>
-            <h1 className="mt-3 text-4xl sm:text-5xl font-bold leading-tight">The rice doctor that knows when it is not sure.</h1>
-            <p className="mt-5 text-lg text-green-50/90">
-              AgroLeaf AI checks a photo of a rice leaf in Bangla, gives the farmer a clear next step, and hands uncertain
-              cases to a real expert instead of guessing.
+            <span className="inline-flex items-center gap-2 rounded-full bg-white border border-paddy-200 px-3 py-1 text-xs text-paddy-700">
+              <Sparkles size={14} />{tx('বাংলাদেশের ধানচাষিদের জন্য AI স্ক্রিনিং', 'AI screening for Bangladeshi rice farmers')}
+            </span>
+            <h1 className="mt-4 text-4xl sm:text-5xl font-bold leading-[1.15] text-paddy-900">
+              {tx('পাতার ছবি দিন, করণীয় জানুন।', 'Show a leaf, know what to do.')}<br />
+              <span className="text-paddy-500">{tx('নিশ্চিত না হলে সেটাও বলি।', 'And we tell you when we are not sure.')}</span>
+            </h1>
+            <p className="mt-4 text-lg text-stone-600 max-w-xl">
+              {tx('ছবি ঠিক আছে কিনা আর এটা ধানের পাতা কিনা আগে যাচাই করি। তারপর ৬টি অবস্থার মধ্যে সৎ উত্তর দিই। সন্দেহ থাকলে কৃষি কর্মকর্তা বা ১৬১২৩-এ পাঠাই।',
+                'We first check the photo and that it really is a rice leaf. Then we give an honest answer across 6 conditions, and send doubtful cases to an officer or 16123.')}
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#/app" className="rounded-xl bg-straw text-paddy-900 font-semibold px-5 py-3 flex items-center gap-2">Try the farmer app <ArrowRight size={18} /></a>
-              <a href="#/business" className="rounded-xl border border-white/40 px-5 py-3">See the business model</a>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a href="#/scan" className="pulse inline-flex items-center gap-2 rounded-2xl bg-paddy-700 hover:bg-paddy-900 text-white px-6 py-4 text-lg font-semibold">
+                <Camera />{tx('ধানপাতা স্ক্যান করুন', 'Scan a rice leaf')}
+              </a>
+              <a href="#/scan?samples" className="inline-flex items-center gap-2 rounded-2xl border border-stone-300 bg-white px-5 py-4 font-medium text-stone-800 hover:border-paddy-500">
+                {tx('নমুনা ছবি দিয়ে দেখুন', 'Try sample photos')}<ArrowRight size={18} />
+              </a>
+            </div>
+            <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-stone-600">
+              <span className="flex items-center gap-1.5"><WifiOff size={16} className="text-paddy-500" />{tx('ইন্টারনেট ছাড়াও চলবে', 'Works offline')}</span>
+              <span className="flex items-center gap-1.5"><Volume2 size={16} className="text-paddy-500" />{tx('বাংলায় শুনুন', 'Bangla voice')}</span>
+              <span className="flex items-center gap-1.5"><ShieldCheck size={16} className="text-paddy-500" />{tx('কীটনাশকের নাম নেই', 'No pesticide pushing')}</span>
             </div>
           </div>
-          <div className="bn rounded-3xl bg-white/10 p-5 backdrop-blur">
-            <LeafArt kind="blast" className="w-full rounded-2xl" />
-            <div className="mt-4 grid grid-cols-3 gap-2 text-center text-sm">
-              <div className="rounded-xl bg-green-500/25 p-3">নিশ্চিত<br /><span className="text-xs opacity-80">Confident</span></div>
-              <div className="rounded-xl bg-amber-400/25 p-3">দুটি সম্ভাবনা<br /><span className="text-xs opacity-80">Top-2 + retake</span></div>
-              <div className="rounded-xl bg-sky-400/25 p-3">নিশ্চিত নই<br /><span className="text-xs opacity-80">Ask expert / 16123</span></div>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      <section className="max-w-6xl mx-auto px-4 py-14">
-        <h2 className="text-2xl font-bold text-paddy-900">The problem in Bangladesh</h2>
-        <p className="mt-2 text-stone-600 max-w-3xl">
-          Rice covers most of Bangladesh's cropland. When blast or blight appears, a farmer needs an answer in days, but
-          there is roughly one field officer for over a thousand farm households. Farmers ask the local input dealer, who
-          often sells a chemical. Existing apps always return an answer, even for a banana leaf or a blurry photo, which
-          teaches farmers not to trust them.
-        </p>
-        <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {FACTS.map((f) => (
-            <div key={f.l} className="rounded-2xl bg-white border border-stone-200 p-5">
-              <p className="text-3xl font-bold text-paddy-700">{f.n}</p>
-              <p className="mt-1 text-sm text-stone-700">{f.l}</p>
-              <p className="mt-2 text-xs text-stone-400">{f.s}</p>
+          {/* Visual: phone-like result preview */}
+          <div className="relative mx-auto w-full max-w-md">
+            <div className="grid grid-cols-3 gap-3 rotate-[-3deg]">
+              {['blast', 'healthy', 'sheath_blight', 'brown_spot', 'tungro', 'leaf_smut'].map((k, i) => (
+                <img key={k} src={`/samples/${k}.jpg`} alt="" className={`aspect-square w-full object-cover rounded-2xl shadow-md ${i % 2 ? 'translate-y-4' : ''}`} />
+              ))}
             </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="bg-white border-y border-stone-200">
-        <div className="max-w-6xl mx-auto px-4 py-14">
-          <h2 className="text-2xl font-bold text-paddy-900">Our answer: a trust stack, not just a classifier</h2>
-          <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {PILLARS.map((p) => (
-              <div key={p.h} className="rounded-2xl bg-paddy-50 p-5">
-                <div className="text-paddy-700">{p.icon}</div>
-                <h3 className="mt-3 font-semibold">{p.h}</h3>
-                <p className="mt-1 text-sm text-stone-600">{p.p}</p>
+            <div className="pop absolute -bottom-6 left-1/2 -translate-x-1/2 w-[88%] rounded-2xl bg-white shadow-xl border border-stone-200 p-4">
+              <div className="flex items-center gap-3">
+                <CheckCircle2 className="text-paddy-500 shrink-0" />
+                <div className="flex-1">
+                  <p className="text-xs text-stone-500">{tx('নিশ্চিত ফলাফল · নমুনা', 'Confident result · sample')}</p>
+                  <p className="font-bold text-paddy-900">{tx('ব্লাস্ট রোগ', 'Rice blast')} <span className="text-paddy-500">{num(93)}%</span></p>
+                </div>
+                <span className="text-xs rounded-full bg-red-50 text-red-700 px-2 py-1">{tx('দ্রুত ব্যবস্থা', 'Act fast')}</span>
               </div>
+              <div className="mt-2 h-2 rounded-full bg-stone-100"><div className="h-2 rounded-full bg-paddy-500 w-[93%]" /></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="max-w-6xl mx-auto px-4 space-y-12 pb-12">
+        {/* Officer reply notification (works with the officer console demo) */}
+        {replied && (
+          <a href="#/history" className="pop flex items-center gap-3 rounded-2xl bg-white border border-paddy-200 p-4 hover:border-paddy-500">
+            <span className="grid place-items-center size-10 rounded-full bg-paddy-100 text-paddy-700"><Bell size={20} /></span>
+            <div className="flex-1 min-w-0">
+              <p className="font-semibold">{tx('কৃষি কর্মকর্তা উত্তর দিয়েছেন', 'An agriculture officer replied')} · {replied.id}</p>
+              <p className="text-sm text-stone-600 truncate bn">{replied.reply!.text}</p>
+            </div>
+            <ArrowRight className="text-stone-400" />
+          </a>
+        )}
+
+        {/* Crop picker */}
+        <section>
+          <h2 className="text-xl font-bold text-paddy-900">{tx('ফসল বেছে নিন', 'Choose a crop')}</h2>
+          <div className="mt-4 flex gap-3 overflow-x-auto pb-2">
+            {CROPS.map((c) => (
+              <a key={c.en} href={c.on ? '#/scan' : undefined}
+                className={`shrink-0 w-32 rounded-2xl border p-4 ${c.on ? 'bg-paddy-900 text-white border-paddy-900' : 'bg-white border-stone-200 text-stone-400'}`}>
+                <p className="text-lg font-semibold">{tx(c.bn, c.en)}</p>
+                <p className="text-xs mt-1">{c.on ? tx('চালু আছে →', 'Available →') : tx('শীঘ্রই', 'Coming soon')}</p>
+              </a>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="max-w-6xl mx-auto px-4 py-14 grid md:grid-cols-3 gap-5">
-        {[
-          { icon: <Users />, h: 'Farmers (free)', p: 'Smallholder rice farmers and their phone-using family members.', href: '#/app' },
-          { icon: <ShieldCheck />, h: 'Officers and NGOs', p: 'DAE field officers, NGO field staff and UDC entrepreneurs review escalated cases.', href: '#/officer' },
-          { icon: <BrainCircuit />, h: 'Planners', p: 'DAE, BRRI and insurers see anonymised district-level disease trends.', href: '#/trends' },
-        ].map((c) => (
-          <a key={c.h} href={c.href} className="rounded-2xl border border-stone-200 bg-white p-6 hover:border-paddy-500">
-            <div className="text-paddy-700">{c.icon}</div>
-            <h3 className="mt-3 font-semibold">{c.h}</h3>
-            <p className="mt-1 text-sm text-stone-600">{c.p}</p>
-            <span className="mt-3 inline-flex items-center gap-1 text-sm text-paddy-700">Open <ArrowRight size={14} /></span>
-          </a>
-        ))}
-      </section>
+        {/* Three honest answers */}
+        <section>
+          <h2 className="text-xl font-bold text-paddy-900">{tx('তিন ধরনের সৎ উত্তর', 'Three honest answers')}</h2>
+          <p className="text-stone-600 mt-1">{tx('অন্য অ্যাপ সবসময় একটা উত্তর দেয়। আমরা জানি কখন জানি না।', 'Other apps always answer. We know when we do not know.')}</p>
+          <div className="mt-5 grid md:grid-cols-3 gap-4">
+            {[
+              { c: 'bg-green-50 border-green-200', i: <CheckCircle2 className="text-green-700" />, h: tx('নিশ্চিত', 'Confident'), p: tx('রোগের নাম, তীব্রতা, ৭ দিনের করণীয় আর বাংলা ভয়েস।', 'Condition, severity, a 7-day action plan and Bangla voice.'), s: 'blast' },
+              { c: 'bg-amber-50 border-amber-200', i: <ListChecks className="text-amber-600" />, h: tx('দুটি সম্ভাবনা', 'Two possibilities'), p: tx('দুটো রোগ দেখাই, ২টা সহজ প্রশ্ন করি, আরেকটা ছবি চাই।', 'Shows both, asks 2 simple questions, asks for one more photo.'), s: 'leaf_smut' },
+              { c: 'bg-sky-50 border-sky-200', i: <HelpCircle className="text-sky-700" />, h: tx('আমি নিশ্চিত নই', 'I am not sure'), p: tx('অনুমান করি না। সম্মতি নিয়ে কর্মকর্তা বা ১৬১২৩-এ পাঠাই।', 'No guessing. Routes to an officer or 16123, with consent.'), s: 'tungro' },
+            ].map((x) => (
+              <a key={x.s} href={`#/scan?try=${x.s}`} className={`rounded-2xl border p-5 hover:shadow-md transition ${x.c}`}>
+                <div className="flex items-center gap-2">{x.i}<b className="text-lg">{x.h}</b></div>
+                <p className="mt-2 text-sm text-stone-700">{x.p}</p>
+                <p className="mt-3 text-sm font-medium text-paddy-700 flex items-center gap-1">{tx('উদাহরণ দেখুন', 'See an example')}<ArrowRight size={14} /></p>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        {/* Tips + weather teaser + call */}
+        <section className="grid lg:grid-cols-3 gap-4">
+          <div className="lg:col-span-2 rounded-3xl bg-white border border-stone-200 p-6">
+            <h3 className="font-bold text-paddy-900">{tx('ভালো ছবির ৩টি নিয়ম', '3 rules for a good photo')}</h3>
+            <ol className="mt-4 grid sm:grid-cols-3 gap-3">
+              {[tx('একটা আক্রান্ত পাতা, কাছ থেকে', 'One affected leaf, close up'), tx('দিনের আলোয়, ছায়ায় নয়', 'In daylight, not shade'), tx('হাত স্থির, দাগ মাঝখানে', 'Steady hand, spots in the centre')].map((s, i) => (
+                <li key={i} className="rounded-2xl bg-paddy-50 p-4"><span className="grid place-items-center size-8 rounded-full bg-paddy-700 text-white font-bold">{num(i + 1)}</span><p className="mt-2 text-sm">{s}</p></li>
+              ))}
+            </ol>
+          </div>
+          <div className="grid gap-4">
+            <a href="#/weather" className="rounded-3xl bg-sky-900 text-white p-5 hover:bg-sky-800">
+              <CloudRain />
+              <p className="mt-2 font-semibold">{tx('ময়মনসিংহ: ব্লাস্টের ঝুঁকি বেশি', 'Mymensingh: high blast risk')}</p>
+              <p className="text-sm text-sky-100">{tx('আগামী ৩ দিন আর্দ্রতা বেশি (নমুনা)', 'Humid for the next 3 days (sample)')}</p>
+            </a>
+            <a href="tel:16123" className="rounded-3xl bg-straw/40 border border-straw p-5 flex items-center gap-3">
+              <Phone className="text-paddy-900" /><div><p className="font-semibold text-paddy-900">{tx('কৃষি কল সেন্টার ১৬১২৩', 'Krishi Call Centre 16123')}</p><p className="text-xs text-stone-600">{tx('সরকারি কৃষি হেল্পলাইন', 'Government farm helpline')}</p></div>
+            </a>
+          </div>
+        </section>
+
+        {/* Judges' tour */}
+        <section className="rounded-3xl bg-paddy-900 text-white p-6 sm:p-8">
+          <p className="text-straw text-sm font-semibold">{tx('জাজদের জন্য ৬০ সেকেন্ডের ট্যুর', "Judges' 60-second tour")}</p>
+          <div className="mt-4 grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+            {[
+              ['#/scan?samples', tx('১. ৮টা নমুনা ছবির যেকোনোটা স্ক্যান করুন, বা নিজের ছবি দিন', '1. Scan any of 8 sample photos, or upload your own')],
+              ['#/scan?try=tungro', tx('২. "আমি নিশ্চিত নই" দেখুন ও কর্মকর্তাকে পাঠান', '2. See "I am not sure" and send it to an officer')],
+              ['#/officer', tx('৩. কর্মকর্তা হিসেবে উত্তর দিন, কৃষকের ইতিহাসে দেখুন', '3. Reply as the officer, see it in farmer history')],
+              ['#/business', tx('৪. বিজনেস মডেল ও SDG ২.৩', '4. Business model and SDG 2.3')],
+            ].map(([h, l]) => (
+              <a key={h as string} href={h as string} className="rounded-2xl bg-white/10 hover:bg-white/20 p-4">{l}</a>
+            ))}
+          </div>
+        </section>
+      </div>
     </div>
   )
 }

@@ -1,86 +1,96 @@
-const PIPE = [
-  { h: 'Phone camera', p: 'Capture guide, Bangla tips' },
-  { h: 'Input checks', p: 'File, light, blur, rice-leaf gate' },
-  { h: 'On-device model', p: 'ONNX Runtime Web, 6 rice conditions' },
-  { h: 'Trust layer', p: 'Calibration + conformal set' },
-  { h: '3-state answer', p: 'Confident · top-2 · not sure' },
-]
-
-const PLAN = [
-  ['Day 1 (11 Dec)', 'Repo structure, API skeleton, data pipeline and frozen train / validation / external test splits'],
-  ['Day 2-3', 'Train the rice-leaf model and rice / not-rice gate on Kaggle GPU; log every run'],
-  ['Day 4', 'Calibration (temperature scaling), conformal thresholds, ONNX export and in-browser inference'],
-  ['Day 5', 'Input checks (blur, light, file) and the 3-state decision wired into the farmer app'],
-  ['Day 6', 'Officer console backend: cases, consent, replies; PostgreSQL schema'],
-  ['Day 7', 'Trend dashboard from real (consented) case counts, k-anonymity threshold'],
-  ['Day 8', 'Bangla voice, offline mode (service worker), low-end phone benchmarks'],
-  ['Day 9', 'Tests, evidence report (macro-F1, per-class recall, calibration, failure cases)'],
-  ['Day 10 (20 Dec)', 'Field test with farmers / officer, fixes, demo rehearsal, README update'],
-]
+import { useLang } from '../lib/i18n'
 
 export default function About() {
+  const { tx } = useLang()
+
+  const FACTS = [
+    { n: '40+ Mt', l: tx('বছরে ধান উৎপাদন (FY24, BBS)', 'rice produced a year (FY24, BBS)') },
+    { n: '≤80%', l: tx('ব্লাস্ট প্রাদুর্ভাবে আক্রান্ত জমিতে ক্ষতি (BRRI, ২০২৩)', 'loss in blast-hit fields (BRRI, 2023 outbreak)') },
+    { n: '1 : 1,300', l: tx('মাঠ কর্মকর্তা : কৃষক পরিবার (১.৬৮ কোটি ÷ ~১৩,০০০ SAAO, আমাদের হিসাব)', 'field officer : farm households (16.8 M ÷ ~13,000 SAAOs, our estimate)') },
+    { n: '40,832 t', l: tx('২০২৪ সালে কীটনাশক ব্যবহার, ২০২৩-এর চেয়ে বেশি (BCPA)', 'pesticide used in 2024, up from 2023 (BCPA)') },
+  ]
+  const PIPE = [
+    [tx('ক্যামেরা', 'Camera'), tx('ছবির গাইড', 'capture guide')],
+    [tx('ইনপুট যাচাই', 'Input checks'), tx('ফাইল · আলো · ঝাপসা · ধান কিনা', 'file · light · blur · rice gate')],
+    [tx('ফোনেই AI মডেল', 'On-device model'), 'ONNX Runtime Web'],
+    [tx('বিশ্বাসযোগ্যতা স্তর', 'Trust layer'), tx('ক্যালিব্রেশন + কনফর্মাল', 'calibration + conformal')],
+    [tx('৩ ধরনের উত্তর', '3-state answer'), tx('নিশ্চিত · দুটি · নিশ্চিত নই', 'confident · top-2 · not sure')],
+  ]
+  const PLAN = [
+    ['11 Dec', tx('রিপো কাঠামো, ডেটা স্প্লিট (train / val / external test)', 'Repo structure, frozen data splits (train / val / external test)')],
+    ['12-13', tx('Kaggle GPU-তে মডেল ও ধান/অ-ধান গেট ট্রেনিং', 'Train the model and rice / not-rice gate on Kaggle GPU')],
+    ['14', tx('ক্যালিব্রেশন, কনফর্মাল থ্রেশহোল্ড, ONNX, ব্রাউজারে চালানো', 'Calibration, conformal thresholds, ONNX export, in-browser inference')],
+    ['15', tx('ইনপুট যাচাই ও ৩-ধাপের সিদ্ধান্ত অ্যাপে যুক্ত', 'Input checks and 3-state decision wired into the app')],
+    ['16', tx('FastAPI + PostgreSQL: কেস, সম্মতি, কর্মকর্তার উত্তর', 'FastAPI + PostgreSQL: cases, consent, officer replies')],
+    ['17', tx('আসল ডেটা থেকে রোগের ম্যাপ, k ≥ ১০', 'Trend map from real counts, k ≥ 10')],
+    ['18', tx('বাংলা ভয়েস, অফলাইন, কম দামি ফোনে পরীক্ষা', 'Bangla voice, offline mode, low-end phone benchmark')],
+    ['19', tx('টেস্ট ও প্রমাণ রিপোর্ট (F1, ক্যালিব্রেশন, ভুলগুলো)', 'Tests and evidence report (F1, calibration, failures)')],
+    ['20 Dec', tx('কৃষক ও কর্মকর্তার সাথে মাঠ পরীক্ষা, ডেমো রিহার্সাল', 'Field test with farmers and an officer, demo rehearsal')],
+  ]
+
   return (
-    <div className="max-w-6xl mx-auto px-4 py-8">
-      <p className="text-sm font-medium text-paddy-700 uppercase tracking-wide">System architecture · planned for the 11-20 Dec build</p>
-      <h1 className="text-3xl font-bold mt-1 text-paddy-900">How AgroLeaf AI will work</h1>
+    <div className="max-w-6xl mx-auto px-4 py-8 space-y-12">
+      <section>
+        <p className="text-sm font-semibold text-paddy-700 uppercase tracking-wide">{tx('সমস্যা', 'The problem')}</p>
+        <h1 className="text-3xl font-bold mt-1 text-paddy-900">{tx('জমিতে রোগ এলে কৃষক পান অনুমান, নয়তো কীটনাশক', 'When disease hits, farmers get a guess, or a chemical')}</h1>
+        <p className="mt-2 text-stone-600 max-w-3xl">{tx('কর্মকর্তা অনেক দূরে, ১৬১২৩ পাতাটা দেখতে পায় না, আর পাশের দোকানদার নিজেই কীটনাশক বেচেন। আর বাজারের অ্যাপগুলো সবসময় উত্তর দেয়, কলার পাতা হলেও। একটা ভুল উত্তরেই কৃষক বিশ্বাস হারান।', 'Officers are far away, 16123 cannot see the leaf, and the shop next door sells the pesticide. Existing apps always answer, even for a banana leaf. One wrong answer and the farmer stops trusting the tool.')}</p>
+        <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {FACTS.map((f) => (
+            <div key={f.n} className="rounded-2xl bg-white border border-stone-200 p-5"><p className="text-3xl font-bold text-paddy-700">{f.n}</p><p className="mt-1 text-sm text-stone-600">{f.l}</p></div>
+          ))}
+        </div>
+        <p className="mt-2 text-xs text-stone-400">{tx('উৎস: BBS, BRRI (TBS News), Agriculture Census 2019, DAE, Daily Star (BCPA)। বিস্তারিত README-তে।', 'Sources: BBS, BRRI (TBS News), Agriculture Census 2019, DAE, Daily Star (BCPA). Links in the README.')}</p>
+      </section>
 
-      <div className="mt-8 flex flex-col md:flex-row gap-3 items-stretch">
-        {PIPE.map((s, i) => (
-          <div key={s.h} className="flex md:flex-col items-center gap-3 flex-1">
-            <div className="flex-1 w-full rounded-2xl bg-white border border-stone-200 p-4 text-center">
-              <p className="text-xs text-stone-400">Step {i + 1}</p>
-              <p className="font-semibold">{s.h}</p>
-              <p className="text-xs text-stone-600 mt-1">{s.p}</p>
+      <section>
+        <p className="text-sm font-semibold text-paddy-700 uppercase tracking-wide">{tx('কিভাবে কাজ করবে · ১১-২০ ডিসেম্বরে তৈরি হবে', 'How it will work · built 11-20 Dec')}</p>
+        <h2 className="text-3xl font-bold mt-1 text-paddy-900">{tx('শুধু একটা AI wrapper নয়: নিজস্ব মডেল, যাচাই ও বিশ্বাসের যুক্তি', 'Not a wrapper: our own model, checks and trust logic')}</h2>
+        <div className="mt-6 flex flex-col md:flex-row gap-3">
+          {PIPE.map(([h, p], i) => (
+            <div key={i} className={`flex-1 rounded-2xl border p-4 text-center ${i === 2 ? 'bg-paddy-900 text-white border-paddy-900' : 'bg-white border-stone-200'}`}>
+              <p className="text-xs opacity-60">{tx('ধাপ', 'Step')} {i + 1}</p><p className="font-semibold">{h}</p><p className="text-xs mt-1 opacity-75">{p}</p>
             </div>
-          </div>
-        ))}
-      </div>
-      <div className="mt-3 grid md:grid-cols-3 gap-3 text-sm">
-        <div className="rounded-2xl bg-green-50 border border-green-200 p-4"><b>Confident</b> → condition card, next steps, Bangla voice</div>
-        <div className="rounded-2xl bg-amber-50 border border-amber-200 p-4"><b>Top-2</b> → two options, retake tip</div>
-        <div className="rounded-2xl bg-sky-50 border border-sky-200 p-4"><b>Not sure / not rice</b> → 16123 or officer (with consent)</div>
-      </div>
-      <div className="mt-3 rounded-2xl bg-paddy-900 text-white p-5 text-sm">
-        <b>Server side (only for consented cases):</b> FastAPI API → PostgreSQL (cases, replies, anonymised counts) →
-        officer console and district trend dashboard. Diagnosis itself never needs the server, so the app keeps working on
-        weak networks.
-      </div>
+          ))}
+        </div>
+        <div className="mt-3 rounded-2xl bg-sky-50 border border-sky-200 p-4 text-sm">
+          {tx('সার্ভার লাগে শুধু সম্মতি দেওয়া কেসে: FastAPI → PostgreSQL → কর্মকর্তা কনসোল ও রোগের ম্যাপ। রোগ যাচাই নিজে কখনো সার্ভারে যায় না, তাই দুর্বল নেটওয়ার্কেও চলে এবং প্রতি স্ক্যানে খরচ প্রায় শূন্য।',
+            'The server is used only for consented cases: FastAPI → PostgreSQL → officer console and trend map. Screening never needs the server, so it works on weak networks and costs almost nothing per scan.')}
+        </div>
+      </section>
 
-      <div className="mt-12 grid lg:grid-cols-2 gap-8">
+      <section className="grid lg:grid-cols-2 gap-8">
         <div>
-          <h2 className="text-2xl font-bold text-paddy-900">Technology</h2>
+          <h2 className="text-2xl font-bold text-paddy-900">{tx('প্রযুক্তি', 'Technology')}</h2>
           <table className="mt-4 w-full text-sm bg-white rounded-2xl border border-stone-200 overflow-hidden">
             <tbody className="divide-y divide-stone-200">
               {[
                 ['Frontend', 'React, TypeScript, Vite, Tailwind CSS, PWA'],
-                ['AI model', 'PyTorch CNN trained on Bangladeshi rice-leaf data, exported to ONNX'],
-                ['In-browser inference', 'ONNX Runtime Web (WASM / WebGPU)'],
-                ['Trust layer', 'Temperature scaling, conformal prediction, rice / not-rice gate'],
+                ['AI model', tx('নিজেদের ট্রেন করা CNN (PyTorch), বাংলাদেশের ধানপাতার ডেটা, ONNX', 'Our own CNN (PyTorch) on Bangladeshi rice-leaf data, exported to ONNX')],
+                ['Inference', 'ONNX Runtime Web (WASM / WebGPU)'],
+                ['Trust', tx('টেম্পারেচার স্কেলিং, কনফর্মাল প্রেডিকশন, ধান/অ-ধান গেট', 'Temperature scaling, conformal prediction, rice / not-rice gate')],
                 ['Backend', 'FastAPI (Python), PostgreSQL'],
-                ['Hosting', 'Vercel (frontend), managed Postgres, free GPU for training'],
-              ].map(([k, v]) => <tr key={k}><td className="p-3 font-medium w-44">{k}</td><td className="p-3 text-stone-600">{v}</td></tr>)}
+                ['Hosting', 'Vercel, managed Postgres, Kaggle GPU (training)'],
+              ].map(([k, v]) => <tr key={k}><td className="p-3 font-medium w-32">{k}</td><td className="p-3 text-stone-600">{v}</td></tr>)}
             </tbody>
           </table>
-          <h3 className="mt-8 font-semibold">Evidence we will publish (never hidden)</h3>
+          <h3 className="mt-8 font-semibold">{tx('যে প্রমাণ আমরা প্রকাশ করব', 'Evidence we will publish')}</h3>
           <ul className="mt-2 text-sm list-disc pl-5 text-stone-600 space-y-1">
-            <li>Macro-F1 and per-class recall on a frozen test set and an external, unseen-source set</li>
-            <li>Calibration error before and after temperature scaling; risk-coverage curve</li>
-            <li>Non-rice rejection rate; model size, load time and inference time on a low-end phone</li>
-            <li>Failure cases, including the ones that look bad</li>
+            <li>{tx('আলাদা টেস্ট সেট ও অচেনা উৎসের সেটে macro-F1 ও প্রতিটা রোগের recall', 'Macro-F1 and per-class recall on a frozen test set and an unseen-source set')}</li>
+            <li>{tx('ক্যালিব্রেশনের আগে-পরে ভুলের মাপ (ECE), risk-coverage কার্ভ', 'Calibration error (ECE) before and after, risk-coverage curve')}</li>
+            <li>{tx('অ-ধান ছবি বাতিলের হার; কম দামি ফোনে গতি', 'Non-rice rejection rate; speed on a low-end phone')}</li>
+            <li>{tx('যেখানে মডেল ভুল করে, সেগুলোও', 'Failure cases, including bad ones')}</li>
           </ul>
         </div>
         <div>
-          <h2 className="text-2xl font-bold text-paddy-900">10-day build plan</h2>
+          <h2 className="text-2xl font-bold text-paddy-900">{tx('১০ দিনের বিল্ড প্ল্যান', '10-day build plan')}</h2>
           <ol className="mt-4 space-y-2 text-sm">
             {PLAN.map(([d, p]) => (
-              <li key={d} className="rounded-xl bg-white border border-stone-200 p-3 flex gap-3">
-                <span className="font-semibold text-paddy-700 w-28 shrink-0">{d}</span><span className="text-stone-600">{p}</span>
-              </li>
+              <li key={d} className="rounded-xl bg-white border border-stone-200 p-3 flex gap-3"><span className="font-semibold text-paddy-700 w-16 shrink-0">{d}</span><span className="text-stone-600">{p}</span></li>
             ))}
           </ol>
-          <p className="mt-3 text-xs text-stone-500">Round 1 rule: no backend, database or AI code exists in this repository before 11 Dec 2026, 12:00 PM.</p>
+          <p className="mt-3 text-xs text-stone-500">{tx('Round 1 নিয়ম: ১১ ডিসেম্বর ১২টার আগে এই রিপোতে কোনো backend, database বা AI কোড নেই।', 'Round 1 rule: no backend, database or AI code exists in this repo before 11 Dec 2026, 12:00 PM.')}</p>
         </div>
-      </div>
+      </section>
     </div>
   )
 }

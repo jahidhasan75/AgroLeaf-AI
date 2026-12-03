@@ -6,7 +6,7 @@ All prices and numbers are **hypotheses** to be tested in the pilot. No revenue 
 
 | Block | Content |
 |---|---|
-| Problem | Late or wrong diagnosis of rice leaf disease; about 1 field officer per 1,000+ farm households; dealer advice pushes unneeded chemicals; existing apps never say "I don't know" |
+| Problem | Late or wrong diagnosis of rice leaf disease; about 1 field officer per 1,300 farm households; dealer advice pushes unneeded chemicals; existing apps never say "I don't know" |
 | Customer segments | Users: smallholder rice farmers (free). Payers: DAE and NGO extension programmes, cooperatives, agri-insurers. Early adopters: young farmers, UDC entrepreneurs, NGO field staff |
 | Unique value proposition | Bangla rice leaf screening that rejects bad photos, gives a calibrated answer and hands uncertain cases to a human expert |
 | Solution | Input checks; on-device model with 3 honest answers; officer console and 16123 hand-off; anonymised trend dashboard |

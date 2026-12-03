@@ -1,3 +1,4 @@
+import { useLang } from '../lib/i18n'
 import { useState } from 'react'
 
 // SIMULATED numbers for the Round 1 mockup. Real counts come only from consented, anonymised pilot data.
@@ -19,24 +20,25 @@ const DATA: Record<string, { district: string; blast: number; blight: number; br
 }
 const SERIES = [
   { k: 'blast', name: 'Leaf blast', c: 'bg-amber-700' },
-  { k: 'blight', name: 'Bacterial leaf blight', c: 'bg-yellow-500' },
+  { k: 'blight', name: 'Sheath blight', c: 'bg-yellow-500' },
   { k: 'brown', name: 'Brown spot', c: 'bg-paddy-500' },
 ] as const
 
 export default function Trends() {
+  const { tx } = useLang()
   const [season, setSeason] = useState(Object.keys(DATA)[0])
   const rows = DATA[season]
   const max = Math.max(...rows.map((r) => r.blast + r.blight + r.brown))
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8">
-      <p className="text-sm font-medium text-paddy-700 uppercase tracking-wide">Disease trend dashboard · data product</p>
-      <h1 className="text-3xl font-bold mt-1 text-paddy-900">Where is disease rising this week?</h1>
+      <p className="text-sm font-medium text-paddy-700 uppercase tracking-wide">{tx('রোগের প্রবণতা ড্যাশবোর্ড · ডেটা পণ্য', 'Disease trend dashboard · data product')}</p>
+      <h1 className="text-3xl font-bold mt-1 text-paddy-900">{tx('এই সপ্তাহে কোথায় রোগ বাড়ছে?', 'Where is disease rising this week?')}</h1>
       <p className="mt-2 text-stone-600 max-w-3xl">
         Anonymised, district-level counts of screened cases for DAE, BRRI, NGOs and crop insurers. A district is shown
         only when it has at least 10 cases, so no single farmer can be identified.
       </p>
-      <p className="mt-3 inline-block text-xs rounded-full bg-straw/60 px-3 py-1 text-paddy-900">Simulated data for the prototype</p>
+      <p className="mt-3 inline-block text-xs rounded-full bg-straw/60 px-3 py-1 text-paddy-900">{tx('প্রোটোটাইপের নমুনা ডেটা', 'Simulated data for the prototype')}</p>
 
       <div className="mt-6 flex flex-wrap gap-2">
         {Object.keys(DATA).map((s) => (
